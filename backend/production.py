@@ -1,5 +1,9 @@
 """Opt-in single-process admission control for public deployment."""
 import os
+import logging
+from time import monotonic
+
+logger = logging.getLogger("uvicorn.error")
 from threading import BoundedSemaphore
 from fastapi.responses import JSONResponse
 
@@ -20,7 +24,14 @@ def install_production(app):
             return JSONResponse(status_code=503, headers={'Retry-After': '5'}, content={
                 'detail': 'Planner is busy. Please retry shortly.',
                 'error': {'code': 'service_unavailable', 'status': 503}})
+        started = monotonic()
+        logger.info("Planning request started: %s", request.url.path)
         try:
-            return await call_next(request)
+            response = await call_next(request)
+            logger.info("Planning request finished: %s HTTP %s %.2fs", request.url.path, response.status_code, monotonic() - started)
+            return response
+        except Exception:
+            logger.exception("Planning request failed: %s after %.2fs", request.url.path, monotonic() - started)
+            raise
         finally:
             gate.release()

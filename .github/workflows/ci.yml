@@ -27,6 +27,8 @@ jobs:
         run: python -c "from ortools.sat.python import cp_model; import astral, fastapi"
       - name: Regression tests
         run: python -m pytest -q
+      - name: Frontend reliability tests
+        run: node --test tests/api_reliability.cjs
       - name: Build Docker image
         run: docker build -t smarttourindia:ci .
       - name: Start container

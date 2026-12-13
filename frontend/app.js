@@ -3,7 +3,7 @@ const status = document.getElementById('status');
 const city = document.getElementById('city');
 const retry = document.getElementById('retry');
 async function getJSON(path) {
-  const response = await fetch(path, {headers: {Accept: 'application/json'}});
+  const response = await requestJSON(path, {headers: {Accept: 'application/json'}});
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
@@ -79,7 +79,7 @@ form.addEventListener('submit', async event => {
   try {
     if(fields.disabled) throw new Error('Wait for city locations and experiences to load.');
     const trip = buildTrip(); tripStatus.textContent = 'Validating trip…';
-    const response = await fetch('/api/v1/trips/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(trip)});
+    const response = await requestJSON('/api/v1/trips/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(trip)});
     const data = await response.json(); if (request !== revision) return;
     if (!response.ok || !data.valid) throw new Error(typeof data.detail==='string'?data.detail:'Trip validation failed. Check your inputs.');
     validatedTrip = data.trip; byId('generate-itinerary').disabled = false; tripStatus.textContent = 'Trip configuration validated. Preferences validated; feasibility has not been checked.';
@@ -192,10 +192,10 @@ byId('generate-itinerary').addEventListener('click',async()=>{
   const trip=validatedTrip, request=++generationRequest, button=byId('generate-itinerary'), message=byId('generation-status');
   button.disabled=true; clearEnrichment(); clearRouteMap(); byId('itinerary-result').replaceChildren(); message.textContent='Optimizing your itinerary…';
   try {
-    const response=await fetch(`/api/v1/itineraries/generate?time_limit=30&online_weather=${byId('online-weather').checked}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(trip)});
+    const response=await requestJSON(`/api/v1/itineraries/generate?time_limit=30&online_weather=${byId('online-weather').checked}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(trip)});
     const data=await response.json(); if(request!==generationRequest) return;
     if(!response.ok) throw new Error(typeof data.detail==='string'?data.detail:`Planning request failed (HTTP ${response.status}).`);
-    renderItinerary(data,trip); try { showRouteMap(data,trip); } catch(mapError) { clearRouteMap(); byId("route-panel").hidden=false; byId("route-status").textContent="Map unavailable; itinerary remains valid."; } message.textContent='Planning request completed.';
+    renderItinerary(data,trip); try { showRouteMap(data,trip); } catch(mapError) { clearRouteMap(); byId("route-panel").hidden=false; byId("route-status").textContent="Map unavailable; itinerary remains valid."; } message.textContent=data.status==='undetermined'?'No feasible solution was found within the search limit. This does not prove infeasibility.':'Planning request completed.';
     if(!data.alternatives_needed && data.diagnosis?.validated === true && data.validation?.valid === true && ['complete','partial'].includes(data.status)) loadEnrichment(data,trip,request);
   } catch(error) { if(request===generationRequest) { byId('itinerary-result').replaceChildren(); message.textContent=error.message; } }
   finally { if(request===generationRequest) button.disabled=!validatedTrip; }
@@ -211,7 +211,7 @@ async function loadEnrichment(data,trip,request) {
   const panel=byId('enrichment-panel'), root=byId('enrichment-results'), status=byId('enrichment-status');
   panel.hidden=false; status.textContent='Checking nearby experiences…';
   try {
-    const response=await fetch(`/api/v1/itineraries/enrichment?online_weather=${byId('online-weather').checked}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trip,visits:data.itinerary})});
+    const response=await requestJSON(`/api/v1/itineraries/enrichment?online_weather=${byId('online-weather').checked}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trip,visits:data.itinerary})});
     const result=await response.json();
     if(request!==generationRequest) return;
     if(!response.ok) throw new Error('Recommendation preview unavailable.');
@@ -244,7 +244,7 @@ async function loadEnrichment(data,trip,request) {
         if(!additions.length){add(comparison,'p','Select at least one experience.');return;}
         button.disabled=true; add(comparison,'p','Checking joint feasibility…');
         try {
-          const response=await fetch(`/api/v1/itineraries/enrichment/apply?online_weather=${byId('online-weather').checked}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trip,visits:data.itinerary,additions})});
+          const response=await requestJSON(`/api/v1/itineraries/enrichment/apply?online_weather=${byId('online-weather').checked}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trip,visits:data.itinerary,additions})});
           const result=await response.json(); if(request!==generationRequest)return;
           comparison.replaceChildren();
           if(!response.ok || result.status!=='preview') {add(comparison,'p',result.reason || (typeof result.detail==='string'?result.detail:'Unable to validate combined recommendations.'));return;}
@@ -269,7 +269,7 @@ function renderAlternatives(root,trip,request,data) {
   add(panel,'p','Mandatory experiences are protected. Search is bounded; results are not guaranteed to be globally optimal. Alternatives currently use offline weather.');
   const search=add(panel,'button','Find alternatives'); search.type='button';
   const results=add(panel,'div','');
-  const post=async(path,body)=>{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:`Request failed (HTTP ${r.status})`);return d;};
+  const post=async(path,body)=>{const r=await requestJSON(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:`Request failed (HTTP ${r.status})`);return d;};
   search.onclick=async()=>{
     search.disabled=true;results.replaceChildren();add(results,'p','Searching for validated alternatives…');
     try {

@@ -1,0 +1,24 @@
+[
+  {
+    "location_id": "YL09",
+    "food_ids": [
+      "YF01",
+      "YF02",
+      "YF03",
+      "YF04",
+      "YF05"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "YL10",
+    "food_ids": [
+      "YF01",
+      "YF02",
+      "YF03",
+      "YF04",
+      "YF05"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  }
+]

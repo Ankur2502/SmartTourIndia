@@ -1,0 +1,662 @@
+{
+  "JL01": {
+    "monday": [
+      {
+        "start": 480,
+        "end": 1050
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 480,
+        "end": 1050
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 480,
+        "end": 1050
+      }
+    ],
+    "thursday": [
+      {
+        "start": 480,
+        "end": 1050
+      }
+    ],
+    "friday": [
+      {
+        "start": 480,
+        "end": 1050
+      }
+    ],
+    "saturday": [
+      {
+        "start": 480,
+        "end": 1050
+      }
+    ],
+    "sunday": [
+      {
+        "start": 480,
+        "end": 1050
+      }
+    ]
+  },
+  "JL02": {
+    "monday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "thursday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "friday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "saturday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "sunday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ]
+  },
+  "JL03": {
+    "monday": [
+      {
+        "start": 570,
+        "end": 1020
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 570,
+        "end": 1020
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 570,
+        "end": 1020
+      }
+    ],
+    "thursday": [
+      {
+        "start": 570,
+        "end": 1020
+      }
+    ],
+    "friday": [
+      {
+        "start": 570,
+        "end": 1020
+      }
+    ],
+    "saturday": [
+      {
+        "start": 570,
+        "end": 1020
+      }
+    ],
+    "sunday": [
+      {
+        "start": 570,
+        "end": 1020
+      }
+    ]
+  },
+  "JL04": {
+    "monday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "thursday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "friday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "saturday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "sunday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ]
+  },
+  "JL05": {
+    "monday": [
+      {
+        "start": 600,
+        "end": 1020
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 600,
+        "end": 1020
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 600,
+        "end": 1020
+      }
+    ],
+    "thursday": [
+      {
+        "start": 600,
+        "end": 1020
+      }
+    ],
+    "friday": [
+      {
+        "start": 600,
+        "end": 1020
+      }
+    ],
+    "saturday": [
+      {
+        "start": 600,
+        "end": 1020
+      }
+    ],
+    "sunday": [
+      {
+        "start": 600,
+        "end": 1020
+      }
+    ]
+  },
+  "JL06": {
+    "monday": [
+      {
+        "start": 360,
+        "end": 1140
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 360,
+        "end": 1140
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 360,
+        "end": 1140
+      }
+    ],
+    "thursday": [
+      {
+        "start": 360,
+        "end": 1140
+      }
+    ],
+    "friday": [
+      {
+        "start": 360,
+        "end": 1140
+      }
+    ],
+    "saturday": [
+      {
+        "start": 360,
+        "end": 1140
+      }
+    ],
+    "sunday": [
+      {
+        "start": 360,
+        "end": 1140
+      }
+    ]
+  },
+  "JL07": {
+    "monday": [
+      {
+        "start": 540,
+        "end": 1020
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 540,
+        "end": 1020
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 540,
+        "end": 1020
+      }
+    ],
+    "thursday": [
+      {
+        "start": 540,
+        "end": 1020
+      }
+    ],
+    "friday": [
+      {
+        "start": 540,
+        "end": 1020
+      }
+    ],
+    "saturday": [
+      {
+        "start": 540,
+        "end": 1020
+      }
+    ],
+    "sunday": [
+      {
+        "start": 540,
+        "end": 1020
+      }
+    ]
+  },
+  "JL08": {
+    "monday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "thursday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "friday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "saturday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ],
+    "sunday": [
+      {
+        "start": 540,
+        "end": 990
+      }
+    ]
+  },
+  "JL09": {
+    "monday": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "thursday": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "friday": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "saturday": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "sunday": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ]
+  },
+  "JL10": {
+    "monday": [
+      {
+        "start": 420,
+        "end": 1140
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 420,
+        "end": 1140
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 420,
+        "end": 1140
+      }
+    ],
+    "thursday": [
+      {
+        "start": 420,
+        "end": 1140
+      }
+    ],
+    "friday": [
+      {
+        "start": 420,
+        "end": 1140
+      }
+    ],
+    "saturday": [
+      {
+        "start": 420,
+        "end": 1140
+      }
+    ],
+    "sunday": [
+      {
+        "start": 420,
+        "end": 1140
+      }
+    ]
+  },
+  "JL11": {
+    "monday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "thursday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "friday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "saturday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "sunday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ]
+  },
+  "JL12": {
+    "monday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "thursday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "friday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "saturday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ],
+    "sunday": [
+      {
+        "start": 480,
+        "end": 1020
+      }
+    ]
+  },
+  "JL13": {
+    "monday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "thursday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "friday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "saturday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "sunday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ]
+  },
+  "JL14": {
+    "monday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "thursday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "friday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "saturday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ],
+    "sunday": [
+      {
+        "start": 420,
+        "end": 1320
+      }
+    ]
+  },
+  "JL15": {
+    "monday": [
+      {
+        "start": 1020,
+        "end": 1320
+      }
+    ],
+    "tuesday": [
+      {
+        "start": 1020,
+        "end": 1320
+      }
+    ],
+    "wednesday": [
+      {
+        "start": 1020,
+        "end": 1320
+      }
+    ],
+    "thursday": [
+      {
+        "start": 1020,
+        "end": 1320
+      }
+    ],
+    "friday": [
+      {
+        "start": 1020,
+        "end": 1320
+      }
+    ],
+    "saturday": [
+      {
+        "start": 1020,
+        "end": 1320
+      }
+    ],
+    "sunday": [
+      {
+        "start": 1020,
+        "end": 1320
+      }
+    ]
+  }
+}

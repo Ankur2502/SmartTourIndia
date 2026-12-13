@@ -1,0 +1,160 @@
+[
+  {
+    "id": "DF01",
+    "name": "Stuffed paratha",
+    "kind": "food",
+    "location_ids": [
+      "DL16",
+      "DL17"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 30,
+    "max_duration": 30,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 120,
+    "meal_category": "breakfast",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat",
+      "contains_dairy"
+    ]
+  },
+  {
+    "id": "DF02",
+    "name": "Chole bhature",
+    "kind": "food",
+    "location_ids": [
+      "DL16",
+      "DL17"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 720,
+        "end": 900
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 180,
+    "meal_category": "lunch",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat"
+    ]
+  },
+  {
+    "id": "DF03",
+    "name": "Aloo tikki chaat",
+    "kind": "food",
+    "location_ids": [
+      "DL16",
+      "DL17"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 100,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy"
+    ]
+  },
+  {
+    "id": "DF04",
+    "name": "Jalebi",
+    "kind": "food",
+    "location_ids": [
+      "DL16",
+      "DL17"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 80,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat"
+    ]
+  },
+  {
+    "id": "DF05",
+    "name": "Vegetarian North Indian thali",
+    "kind": "food",
+    "location_ids": [
+      "DL16",
+      "DL17"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 1080,
+        "end": 1320
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 300,
+    "meal_category": "dinner",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat",
+      "contains_dairy"
+    ]
+  },
+  {
+    "id": "DF06",
+    "name": "Kulfi",
+    "kind": "food",
+    "location_ids": [
+      "DL16",
+      "DL17"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 100,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy"
+    ]
+  }
+]

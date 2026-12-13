@@ -1,0 +1,192 @@
+[
+  {
+    "id": "AV01",
+    "name": "Taj Mahal",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL01"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "preferred_windows": [
+      {
+        "start": 390,
+        "end": 630
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV02",
+    "name": "Agra Fort",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL02"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV03",
+    "name": "Itimad-ud-Daulah",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL03"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV04",
+    "name": "Mehtab Bagh",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL04"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV05",
+    "name": "Akbar’s Tomb, Sikandra",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL05"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV06",
+    "name": "Ram Bagh",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL06"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV07",
+    "name": "Jama Masjid",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL07"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 690
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV08",
+    "name": "Kinari Bazaar",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL08"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 600,
+        "end": 840
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV09",
+    "name": "Chini Ka Rauza",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL09"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "AV10",
+    "name": "Taj Nature Walk",
+    "kind": "sightseeing",
+    "location_ids": [
+      "AL10"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  }
+]

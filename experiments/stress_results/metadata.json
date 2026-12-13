@@ -1,0 +1,750 @@
+{
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "repeats": 3,
+  "routing": "offline_estimate",
+  "weather": "offline_requested",
+  "cases": {
+    "size_3": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "size_5": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "size_10": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "size_15": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "size_20": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional",
+          "E01": "optional",
+          "E02": "optional",
+          "F01": "optional",
+          "F02": "optional",
+          "F03": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "days_2": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-10",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "days_3": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-11",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "days_5": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-13",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "days_7": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-15",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "budget_5": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 5,
+      "expected": "quality"
+    },
+    "budget_20": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 20,
+      "expected": "quality"
+    },
+    "budget_30": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 30,
+      "expected": "quality"
+    },
+    "walking": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "walking",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred",
+          "V06": "preferred",
+          "V07": "preferred",
+          "V08": "preferred",
+          "V09": "preferred",
+          "V10": "preferred",
+          "V11": "optional",
+          "V12": "optional",
+          "V13": "optional",
+          "V14": "optional",
+          "V15": "optional"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "comfort": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must",
+          "V03": "preferred",
+          "V04": "preferred",
+          "V05": "preferred"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": true,
+          "enforce_rest": true,
+          "enforce_workload": true,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "quality"
+    },
+    "mandatory_conflict": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 365,
+        "daily": {
+          "start": 360,
+          "end": 365
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "V01": "must",
+          "V02": "must"
+        },
+        "food_budget": 5000.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "infeasible"
+    },
+    "zero_food_budget": {
+      "trip": {
+        "city": "varanasi",
+        "arrival_date": "2026-12-09",
+        "departure_date": "2026-12-09",
+        "arrival_minute": 360,
+        "departure_minute": 1260,
+        "daily": {
+          "start": 360,
+          "end": 1260
+        },
+        "hotel_id": "L12",
+        "arrival_location": null,
+        "departure_location": null,
+        "mode": "road",
+        "pace": "balanced",
+        "selected": {
+          "F01": "must"
+        },
+        "food_budget": 0.0,
+        "diet": "vegetarian",
+        "allergies": [],
+        "allow_shortening": false,
+        "comfort": {
+          "enabled": false,
+          "enforce_rest": false,
+          "enforce_workload": false,
+          "max_active_minutes": null,
+          "max_continuous_minutes": null,
+          "rest_minutes": null,
+          "meals": null
+        }
+      },
+      "time_limit": 10,
+      "expected": "infeasible"
+    }
+  }
+}

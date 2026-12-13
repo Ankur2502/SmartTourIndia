@@ -1,0 +1,35 @@
+[
+  {
+    "id": "JE01",
+    "name": "Amber Fort sound and light show (demo schedule)",
+    "kind": "event",
+    "location_ids": [
+      "JL15"
+    ],
+    "min_duration": 75,
+    "recommended_duration": 75,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 1050,
+        "end": 1260
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  }
+]

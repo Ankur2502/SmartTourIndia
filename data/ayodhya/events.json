@@ -1,0 +1,21 @@
+[
+  {
+    "id": "YE01",
+    "name": "Saryu evening aarti (demo schedule)",
+    "kind": "event",
+    "location_ids": [
+      "YL07"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 1080,
+        "end": 1200
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  }
+]

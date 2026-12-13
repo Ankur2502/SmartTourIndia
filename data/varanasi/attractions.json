@@ -1,0 +1,437 @@
+[
+  {
+    "id": "V01",
+    "name": "Kashi Vishwanath Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L01"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V02",
+    "name": "Dashashwamedh Ghat",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L02"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [
+      {
+        "start": 1020,
+        "end": 1200
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V03",
+    "name": "Assi Ghat",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L03"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 330,
+        "end": 540
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V04",
+    "name": "Manikarnika Ghat",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L04"
+    ],
+    "min_duration": 15,
+    "recommended_duration": 30,
+    "max_duration": 60,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V05",
+    "name": "Sankat Mochan Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L05"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V06",
+    "name": "Durga Kund Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L06"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V07",
+    "name": "Tulsi Manas Mandir",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L07"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V08",
+    "name": "New Vishwanath Temple, BHU",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L08"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V09",
+    "name": "Bharat Kala Bhavan",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L09"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "indoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V10",
+    "name": "Ramnagar Fort",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L10"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "preferred_windows": [
+      {
+        "start": 540,
+        "end": 960
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V11",
+    "name": "Dhamek Stupa, Sarnath",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L11"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V12",
+    "name": "Sarnath Museum",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L12"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "indoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V13",
+    "name": "Chaukhandi Stupa",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L13"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V14",
+    "name": "Kaal Bhairav Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L14"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "V15",
+    "name": "Bharat Mata Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "L15"
+    ],
+    "min_duration": 15,
+    "recommended_duration": 30,
+    "max_duration": 60,
+    "preferred_windows": [],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  }
+]

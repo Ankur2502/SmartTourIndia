@@ -1,0 +1,92 @@
+[
+  {
+    "id": "JL01",
+    "name": "Amber Fort",
+    "latitude": 26.9855,
+    "longitude": 75.8513
+  },
+  {
+    "id": "JL02",
+    "name": "Hawa Mahal",
+    "latitude": 26.9239,
+    "longitude": 75.8267
+  },
+  {
+    "id": "JL03",
+    "name": "City Palace",
+    "latitude": 26.9258,
+    "longitude": 75.8237
+  },
+  {
+    "id": "JL04",
+    "name": "Jantar Mantar",
+    "latitude": 26.9247,
+    "longitude": 75.8246
+  },
+  {
+    "id": "JL05",
+    "name": "Nahargarh Fort",
+    "latitude": 26.9373,
+    "longitude": 75.8155
+  },
+  {
+    "id": "JL06",
+    "name": "Jal Mahal lakeside viewpoint",
+    "latitude": 26.9535,
+    "longitude": 75.8462
+  },
+  {
+    "id": "JL07",
+    "name": "Albert Hall Museum",
+    "latitude": 26.9117,
+    "longitude": 75.8195
+  },
+  {
+    "id": "JL08",
+    "name": "Jaigarh Fort",
+    "latitude": 26.985,
+    "longitude": 75.845
+  },
+  {
+    "id": "JL09",
+    "name": "Birla Mandir",
+    "latitude": 26.8924,
+    "longitude": 75.8155
+  },
+  {
+    "id": "JL10",
+    "name": "Patrika Gate",
+    "latitude": 26.8426,
+    "longitude": 75.7968
+  },
+  {
+    "id": "JL11",
+    "name": "Sisodia Rani Garden",
+    "latitude": 26.8985,
+    "longitude": 75.8575
+  },
+  {
+    "id": "JL12",
+    "name": "Galtaji Temple",
+    "latitude": 26.9206,
+    "longitude": 75.8597
+  },
+  {
+    "id": "JL13",
+    "name": "Johari Bazaar food candidate area",
+    "latitude": 26.9208,
+    "longitude": 75.8271
+  },
+  {
+    "id": "JL14",
+    "name": "MI Road food candidate area",
+    "latitude": 26.9165,
+    "longitude": 75.8105
+  },
+  {
+    "id": "JL15",
+    "name": "Amber Fort show candidate area",
+    "latitude": 26.9855,
+    "longitude": 75.8513
+  }
+]

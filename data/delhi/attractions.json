@@ -1,0 +1,287 @@
+[
+  {
+    "id": "DV01",
+    "name": "Red Fort",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL01"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "preferred_windows": [
+      {
+        "start": 570,
+        "end": 810
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV02",
+    "name": "Qutub Minar",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL02"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV03",
+    "name": "Humayun’s Tomb",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL03"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV04",
+    "name": "India Gate",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL04"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV05",
+    "name": "Lotus Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL05"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 540,
+        "end": 780
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV06",
+    "name": "Lodhi Garden",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL06"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV07",
+    "name": "Jama Masjid",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL07"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 690
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV08",
+    "name": "Chandni Chowk market",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL08"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 600,
+        "end": 840
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV09",
+    "name": "National Rail Museum",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL09"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [
+      {
+        "start": 600,
+        "end": 840
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV10",
+    "name": "Safdarjung Tomb",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL10"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV11",
+    "name": "Agrasen ki Baoli",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL11"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 30,
+    "max_duration": 60,
+    "preferred_windows": [
+      {
+        "start": 540,
+        "end": 780
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV12",
+    "name": "Purana Qila",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL12"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [
+      {
+        "start": 540,
+        "end": 780
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV13",
+    "name": "Akshardham",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL13"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "preferred_windows": [
+      {
+        "start": 600,
+        "end": 840
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV14",
+    "name": "Dilli Haat INA",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL14"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "preferred_windows": [
+      {
+        "start": 660,
+        "end": 900
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "DV15",
+    "name": "Gurudwara Bangla Sahib",
+    "kind": "sightseeing",
+    "location_ids": [
+      "DL15"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  }
+]

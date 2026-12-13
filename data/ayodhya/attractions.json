@@ -1,0 +1,154 @@
+[
+  {
+    "id": "YV01",
+    "name": "Shri Ram Janmabhoomi Mandir",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL01"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "YV02",
+    "name": "Hanuman Garhi",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL02"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "YV03",
+    "name": "Kanak Bhawan",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL03"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "YV04",
+    "name": "Dashrath Mahal",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL04"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 720
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "YV05",
+    "name": "Ram Ki Paidi",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL05"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "YV06",
+    "name": "Nageshwarnath Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL06"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  },
+  {
+    "id": "YV07",
+    "name": "Saryu Ghat",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL07"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "YV08",
+    "name": "Tulsi Smarak Bhawan",
+    "kind": "sightseeing",
+    "location_ids": [
+      "YL08"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 600,
+        "end": 840
+      }
+    ],
+    "environment": "mixed",
+    "data_status": "estimated"
+  }
+]

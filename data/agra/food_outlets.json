@@ -1,0 +1,24 @@
+[
+  {
+    "location_id": "AL11",
+    "food_ids": [
+      "AF01",
+      "AF02",
+      "AF03",
+      "AF04",
+      "AF05"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "AL12",
+    "food_ids": [
+      "AF01",
+      "AF02",
+      "AF03",
+      "AF04",
+      "AF05"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  }
+]

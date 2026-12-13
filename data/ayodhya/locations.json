@@ -1,0 +1,62 @@
+[
+  {
+    "id": "YL01",
+    "name": "Shri Ram Janmabhoomi Mandir",
+    "latitude": 26.7956,
+    "longitude": 82.1943
+  },
+  {
+    "id": "YL02",
+    "name": "Hanuman Garhi",
+    "latitude": 26.7968,
+    "longitude": 82.199
+  },
+  {
+    "id": "YL03",
+    "name": "Kanak Bhawan",
+    "latitude": 26.798,
+    "longitude": 82.197
+  },
+  {
+    "id": "YL04",
+    "name": "Dashrath Mahal",
+    "latitude": 26.7977,
+    "longitude": 82.1982
+  },
+  {
+    "id": "YL05",
+    "name": "Ram Ki Paidi",
+    "latitude": 26.8085,
+    "longitude": 82.2022
+  },
+  {
+    "id": "YL06",
+    "name": "Nageshwarnath Temple",
+    "latitude": 26.8081,
+    "longitude": 82.203
+  },
+  {
+    "id": "YL07",
+    "name": "Saryu Ghat",
+    "latitude": 26.81,
+    "longitude": 82.204
+  },
+  {
+    "id": "YL08",
+    "name": "Tulsi Smarak Bhawan",
+    "latitude": 26.7938,
+    "longitude": 82.2015
+  },
+  {
+    "id": "YL09",
+    "name": "Temple district food candidate area",
+    "latitude": 26.797,
+    "longitude": 82.2
+  },
+  {
+    "id": "YL10",
+    "name": "Saryu food candidate area",
+    "latitude": 26.807,
+    "longitude": 82.202
+  }
+]

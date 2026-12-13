@@ -1,0 +1,122 @@
+[
+  {
+    "id": "L01",
+    "name": "Kashi Vishwanath Temple",
+    "latitude": 25.3109,
+    "longitude": 83.0107
+  },
+  {
+    "id": "L02",
+    "name": "Dashashwamedh Ghat",
+    "latitude": 25.3065,
+    "longitude": 83.0104
+  },
+  {
+    "id": "L03",
+    "name": "Assi Ghat",
+    "latitude": 25.2886,
+    "longitude": 83.0068
+  },
+  {
+    "id": "L04",
+    "name": "Manikarnika Ghat",
+    "latitude": 25.3138,
+    "longitude": 83.014
+  },
+  {
+    "id": "L05",
+    "name": "Sankat Mochan Temple",
+    "latitude": 25.2825,
+    "longitude": 83.0007
+  },
+  {
+    "id": "L06",
+    "name": "Durga Kund Temple",
+    "latitude": 25.2897,
+    "longitude": 82.9995
+  },
+  {
+    "id": "L07",
+    "name": "Tulsi Manas Mandir",
+    "latitude": 25.2878,
+    "longitude": 83.0002
+  },
+  {
+    "id": "L08",
+    "name": "New Vishwanath Temple, BHU",
+    "latitude": 25.2677,
+    "longitude": 82.987
+  },
+  {
+    "id": "L09",
+    "name": "Bharat Kala Bhavan",
+    "latitude": 25.2725,
+    "longitude": 82.9918
+  },
+  {
+    "id": "L10",
+    "name": "Ramnagar Fort",
+    "latitude": 25.2694,
+    "longitude": 83.0255
+  },
+  {
+    "id": "L11",
+    "name": "Dhamek Stupa, Sarnath",
+    "latitude": 25.3806,
+    "longitude": 83.0252
+  },
+  {
+    "id": "L12",
+    "name": "Sarnath Museum",
+    "latitude": 25.3789,
+    "longitude": 83.0245
+  },
+  {
+    "id": "L13",
+    "name": "Chaukhandi Stupa",
+    "latitude": 25.3716,
+    "longitude": 83.023
+  },
+  {
+    "id": "L14",
+    "name": "Kaal Bhairav Temple",
+    "latitude": 25.32,
+    "longitude": 83.014
+  },
+  {
+    "id": "L15",
+    "name": "Bharat Mata Temple",
+    "latitude": 25.3168,
+    "longitude": 82.9886
+  },
+  {
+    "id": "L16",
+    "name": "Kachori Gali / Chowk candidate area",
+    "latitude": 25.311,
+    "longitude": 83.011
+  },
+  {
+    "id": "L17",
+    "name": "Godowlia chaat candidate area",
+    "latitude": 25.307,
+    "longitude": 83.006
+  },
+  {
+    "id": "L18",
+    "name": "Chowk lassi candidate area",
+    "latitude": 25.312,
+    "longitude": 83.011
+  },
+  {
+    "id": "L19",
+    "name": "Lanka food candidate area",
+    "latitude": 25.277,
+    "longitude": 83.001
+  },
+  {
+    "id": "L20",
+    "name": "Thatheri Bazaar candidate area",
+    "latitude": 25.314,
+    "longitude": 83.011
+  }
+]

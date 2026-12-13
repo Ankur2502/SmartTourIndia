@@ -1,0 +1,134 @@
+{
+  "DV01": {
+    "description": "Red Fort; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV02": {
+    "description": "Qutub Minar; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV03": {
+    "description": "Humayun’s Tomb; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV04": {
+    "description": "India Gate; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV05": {
+    "description": "Lotus Temple; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV06": {
+    "description": "Lodhi Garden; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV07": {
+    "description": "Jama Masjid; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV08": {
+    "description": "Chandni Chowk market; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV09": {
+    "description": "National Rail Museum; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV10": {
+    "description": "Safdarjung Tomb; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV11": {
+    "description": "Agrasen ki Baoli; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV12": {
+    "description": "Purana Qila; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV13": {
+    "description": "Akshardham; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV14": {
+    "description": "Dilli Haat INA; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DV15": {
+    "description": "Gurudwara Bangla Sahib; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DF01": {
+    "description": "Stuffed paratha; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DF02": {
+    "description": "Chole bhature; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DF03": {
+    "description": "Aloo tikki chaat; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DF04": {
+    "description": "Jalebi; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DF05": {
+    "description": "Vegetarian North Indian thali; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DF06": {
+    "description": "Kulfi; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "DE01": {
+    "description": "Akshardham water show (demo schedule); prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  }
+}

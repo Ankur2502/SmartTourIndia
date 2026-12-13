@@ -1,0 +1,190 @@
+[
+  {
+    "id": "JV01",
+    "name": "Amber Fort",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL01"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "environment": "mixed",
+    "data_status": "estimated",
+    "preferred_windows": []
+  },
+  {
+    "id": "JV02",
+    "name": "Hawa Mahal",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL02"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "environment": "mixed",
+    "data_status": "estimated",
+    "preferred_windows": []
+  },
+  {
+    "id": "JV03",
+    "name": "City Palace",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL03"
+    ],
+    "min_duration": 60,
+    "recommended_duration": 120,
+    "max_duration": 150,
+    "environment": "mixed",
+    "data_status": "estimated",
+    "preferred_windows": []
+  },
+  {
+    "id": "JV04",
+    "name": "Jantar Mantar",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL04"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "environment": "outdoor",
+    "data_status": "estimated",
+    "preferred_windows": [
+      {
+        "start": 540,
+        "end": 720
+      }
+    ]
+  },
+  {
+    "id": "JV05",
+    "name": "Nahargarh Fort",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL05"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "environment": "mixed",
+    "data_status": "estimated",
+    "preferred_windows": []
+  },
+  {
+    "id": "JV06",
+    "name": "Jal Mahal lakeside viewpoint",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL06"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 30,
+    "max_duration": 60,
+    "environment": "outdoor",
+    "data_status": "estimated",
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 540
+      }
+    ]
+  },
+  {
+    "id": "JV07",
+    "name": "Albert Hall Museum",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL07"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "environment": "indoor",
+    "data_status": "estimated",
+    "preferred_windows": []
+  },
+  {
+    "id": "JV08",
+    "name": "Jaigarh Fort",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL08"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 90,
+    "max_duration": 120,
+    "environment": "mixed",
+    "data_status": "estimated",
+    "preferred_windows": []
+  },
+  {
+    "id": "JV09",
+    "name": "Birla Mandir",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL09"
+    ],
+    "min_duration": 22,
+    "recommended_duration": 45,
+    "max_duration": 75,
+    "environment": "mixed",
+    "data_status": "estimated",
+    "preferred_windows": []
+  },
+  {
+    "id": "JV10",
+    "name": "Patrika Gate",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL10"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 30,
+    "max_duration": 60,
+    "environment": "outdoor",
+    "data_status": "estimated",
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 600
+      }
+    ]
+  },
+  {
+    "id": "JV11",
+    "name": "Sisodia Rani Garden",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL11"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "environment": "outdoor",
+    "data_status": "estimated",
+    "preferred_windows": [
+      {
+        "start": 480,
+        "end": 660
+      }
+    ]
+  },
+  {
+    "id": "JV12",
+    "name": "Galtaji Temple",
+    "kind": "sightseeing",
+    "location_ids": [
+      "JL12"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 60,
+    "max_duration": 90,
+    "environment": "mixed",
+    "data_status": "estimated",
+    "preferred_windows": []
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "location_id": "DL16",
+    "food_ids": [
+      "DF01",
+      "DF02",
+      "DF03",
+      "DF04",
+      "DF05",
+      "DF06"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "DL17",
+    "food_ids": [
+      "DF01",
+      "DF02",
+      "DF03",
+      "DF04",
+      "DF05",
+      "DF06"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  }
+]

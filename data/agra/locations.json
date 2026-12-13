@@ -1,0 +1,74 @@
+[
+  {
+    "id": "AL01",
+    "name": "Taj Mahal",
+    "latitude": 27.1751,
+    "longitude": 78.0421
+  },
+  {
+    "id": "AL02",
+    "name": "Agra Fort",
+    "latitude": 27.1795,
+    "longitude": 78.0211
+  },
+  {
+    "id": "AL03",
+    "name": "Itimad-ud-Daulah",
+    "latitude": 27.1928,
+    "longitude": 78.0311
+  },
+  {
+    "id": "AL04",
+    "name": "Mehtab Bagh",
+    "latitude": 27.1845,
+    "longitude": 78.0418
+  },
+  {
+    "id": "AL05",
+    "name": "Akbar’s Tomb, Sikandra",
+    "latitude": 27.2207,
+    "longitude": 77.9505
+  },
+  {
+    "id": "AL06",
+    "name": "Ram Bagh",
+    "latitude": 27.2055,
+    "longitude": 78.0386
+  },
+  {
+    "id": "AL07",
+    "name": "Jama Masjid",
+    "latitude": 27.1827,
+    "longitude": 78.0156
+  },
+  {
+    "id": "AL08",
+    "name": "Kinari Bazaar",
+    "latitude": 27.1844,
+    "longitude": 78.016
+  },
+  {
+    "id": "AL09",
+    "name": "Chini Ka Rauza",
+    "latitude": 27.2025,
+    "longitude": 78.0351
+  },
+  {
+    "id": "AL10",
+    "name": "Taj Nature Walk",
+    "latitude": 27.1742,
+    "longitude": 78.0502
+  },
+  {
+    "id": "AL11",
+    "name": "Old Agra food candidate area",
+    "latitude": 27.183,
+    "longitude": 78.016
+  },
+  {
+    "id": "AL12",
+    "name": "Taj Ganj food candidate area",
+    "latitude": 27.165,
+    "longitude": 78.042
+  }
+]

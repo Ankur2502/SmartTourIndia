@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.routing_cache/
+*.py[cod]
+*.zip
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.coverage
+htmlcov/

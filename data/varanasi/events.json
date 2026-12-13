@@ -1,0 +1,68 @@
+[
+  {
+    "id": "E01",
+    "name": "Evening Ganga Aarti",
+    "kind": "event",
+    "location_ids": [
+      "L02"
+    ],
+    "min_duration": 75,
+    "recommended_duration": 75,
+    "max_duration": 75,
+    "preferred_windows": [
+      {
+        "start": 1020,
+        "end": 1200
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  },
+  {
+    "id": "E02",
+    "name": "Subah-e-Banaras",
+    "kind": "event",
+    "location_ids": [
+      "L03"
+    ],
+    "min_duration": 90,
+    "recommended_duration": 90,
+    "max_duration": 90,
+    "preferred_windows": [
+      {
+        "start": 300,
+        "end": 480
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "outdoor",
+    "data_status": "estimated"
+  }
+]

@@ -1,0 +1,234 @@
+[
+  {
+    "id": "JF01",
+    "name": "Pyaaz Kachori",
+    "kind": "food",
+    "location_ids": [
+      "JL13",
+      "JL14"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 30,
+    "max_duration": 30,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 80,
+    "meal_category": "breakfast",
+    "dietary_tags": [
+      "vegetarian"
+    ]
+  },
+  {
+    "id": "JF02",
+    "name": "Dal Baati Churma",
+    "kind": "food",
+    "location_ids": [
+      "JL13",
+      "JL14"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 720,
+        "end": 900
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 300,
+    "meal_category": "lunch",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy",
+      "contains_wheat"
+    ]
+  },
+  {
+    "id": "JF03",
+    "name": "Ghewar",
+    "kind": "food",
+    "location_ids": [
+      "JL13",
+      "JL14"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "available_months": [
+      7,
+      8,
+      9
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 150,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy",
+      "contains_wheat"
+    ]
+  },
+  {
+    "id": "JF04",
+    "name": "Mirchi Bada",
+    "kind": "food",
+    "location_ids": [
+      "JL13",
+      "JL14"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 80,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian"
+    ]
+  },
+  {
+    "id": "JF05",
+    "name": "Rajasthani Thali",
+    "kind": "food",
+    "location_ids": [
+      "JL13",
+      "JL14"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 1080,
+        "end": 1320
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 350,
+    "meal_category": "dinner",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy"
+    ]
+  },
+  {
+    "id": "JF06",
+    "name": "Mawa Kachori",
+    "kind": "food",
+    "location_ids": [
+      "JL13",
+      "JL14"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 100,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy",
+      "contains_wheat"
+    ]
+  }
+]

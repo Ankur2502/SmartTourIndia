@@ -1,0 +1,259 @@
+[
+  {
+    "id": "F01",
+    "name": "Kachori Sabzi and Jalebi",
+    "kind": "food",
+    "location_ids": [
+      "L16",
+      "L20"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 30,
+    "max_duration": 30,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 660
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "estimated_cost_inr": 100,
+    "meal_category": "breakfast"
+  },
+  {
+    "id": "F02",
+    "name": "Malaiyo",
+    "kind": "food",
+    "location_ids": [
+      "L16",
+      "L20"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 600
+      }
+    ],
+    "available_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy"
+    ],
+    "estimated_cost_inr": 100,
+    "meal_category": "snack"
+  },
+  {
+    "id": "F03",
+    "name": "Tamatar Chaat",
+    "kind": "food",
+    "location_ids": [
+      "L17"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 30,
+    "max_duration": 30,
+    "preferred_windows": [
+      {
+        "start": 960,
+        "end": 1200
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "estimated_cost_inr": 120,
+    "meal_category": "snack"
+  },
+  {
+    "id": "F04",
+    "name": "Banarasi Lassi",
+    "kind": "food",
+    "location_ids": [
+      "L18",
+      "L19"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 600,
+        "end": 1080
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy"
+    ],
+    "estimated_cost_inr": 120,
+    "meal_category": "snack"
+  },
+  {
+    "id": "F05",
+    "name": "Chooda Matar",
+    "kind": "food",
+    "location_ids": [
+      "L19",
+      "L20"
+    ],
+    "min_duration": 25,
+    "recommended_duration": 25,
+    "max_duration": 25,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "available_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "estimated_cost_inr": 100,
+    "meal_category": "breakfast"
+  },
+  {
+    "id": "F06",
+    "name": "Baati Chokha",
+    "kind": "food",
+    "location_ids": [
+      "L19"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 720,
+        "end": 900
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "estimated_cost_inr": 250,
+    "meal_category": "lunch"
+  },
+  {
+    "id": "F07",
+    "name": "Malai Toast and Chai",
+    "kind": "food",
+    "location_ids": [
+      "L20"
+    ],
+    "min_duration": 25,
+    "recommended_duration": 25,
+    "max_duration": 25,
+    "preferred_windows": [
+      {
+        "start": 360,
+        "end": 660
+      }
+    ],
+    "available_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy"
+    ],
+    "estimated_cost_inr": 100,
+    "meal_category": "breakfast"
+  }
+]

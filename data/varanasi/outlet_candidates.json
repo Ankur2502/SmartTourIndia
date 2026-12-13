@@ -1,0 +1,56 @@
+[
+  {
+    "id": "C01",
+    "name": "Ram Bhandar",
+    "food_id": "F01",
+    "area_hint": "Thatheri Bazaar",
+    "verification_status": "unverified_candidate",
+    "location_id": null,
+    "source_urls": []
+  },
+  {
+    "id": "C02",
+    "name": "Kashi Chat Bhandar",
+    "food_id": "F03",
+    "area_hint": "Godowlia",
+    "verification_status": "unverified_candidate",
+    "location_id": null,
+    "source_urls": []
+  },
+  {
+    "id": "C03",
+    "name": "Blue Lassi Shop",
+    "food_id": "F04",
+    "area_hint": "Old city",
+    "verification_status": "unverified_candidate",
+    "location_id": null,
+    "source_urls": []
+  },
+  {
+    "id": "C04",
+    "name": "Pehelwan Lassi",
+    "food_id": "F04",
+    "area_hint": "Lanka",
+    "verification_status": "unverified_candidate",
+    "location_id": null,
+    "source_urls": []
+  },
+  {
+    "id": "C05",
+    "name": "Laxmi Chai Wale",
+    "food_id": "F07",
+    "area_hint": "Old city",
+    "verification_status": "unverified_candidate",
+    "location_id": null,
+    "source_urls": []
+  },
+  {
+    "id": "C06",
+    "name": "Deena Chat Bhandar",
+    "food_id": "F03",
+    "area_hint": "Luxa",
+    "verification_status": "unverified_candidate",
+    "location_id": null,
+    "source_urls": []
+  }
+]

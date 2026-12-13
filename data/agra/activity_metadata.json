@@ -1,0 +1,92 @@
+{
+  "AV01": {
+    "description": "Taj Mahal; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV02": {
+    "description": "Agra Fort; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV03": {
+    "description": "Itimad-ud-Daulah; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV04": {
+    "description": "Mehtab Bagh; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV05": {
+    "description": "Akbar’s Tomb, Sikandra; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV06": {
+    "description": "Ram Bagh; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV07": {
+    "description": "Jama Masjid; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV08": {
+    "description": "Kinari Bazaar; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV09": {
+    "description": "Chini Ka Rauza; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AV10": {
+    "description": "Taj Nature Walk; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AF01": {
+    "description": "Bedai with aloo sabzi; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AF02": {
+    "description": "Agra petha; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AF03": {
+    "description": "Dalmoth; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AF04": {
+    "description": "Vegetarian thali; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  },
+  "AF05": {
+    "description": "Mughlai vegetarian meal; prototype experience. Verify opening times, access and coordinates before travel.",
+    "verification_status": "unverified_prototype",
+    "source_urls": [],
+    "image_url": null
+  }
+}

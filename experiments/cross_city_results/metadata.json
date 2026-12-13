@@ -1,0 +1,920 @@
+{
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cities": [
+    "varanasi",
+    "jaipur",
+    "agra",
+    "ayodhya"
+  ],
+  "methods": [
+    "greedy",
+    "cp_route",
+    "cp_experience",
+    "cp_context"
+  ],
+  "repeats": 3,
+  "time_limit": 10.0,
+  "routing": "offline_estimate",
+  "weather": "offline_requested",
+  "scenarios": {
+    "varanasi/small": {
+      "city": "varanasi",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "L01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "V01": "must",
+        "V02": "must",
+        "V03": "preferred",
+        "V04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "varanasi/overbooked": {
+      "city": "varanasi",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 540,
+        "end": 1020
+      },
+      "hotel_id": "L01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "V01": "must",
+        "V02": "must",
+        "V03": "preferred",
+        "V04": "preferred",
+        "V05": "preferred",
+        "V06": "preferred",
+        "V07": "optional",
+        "V08": "optional",
+        "V09": "optional",
+        "V10": "optional",
+        "V11": "optional",
+        "V12": "optional",
+        "V13": "optional",
+        "V14": "optional",
+        "V15": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "varanasi/three_days": {
+      "city": "varanasi",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-11",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "L01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "V01": "must",
+        "V02": "must",
+        "V03": "preferred",
+        "V04": "preferred",
+        "V05": "preferred",
+        "V06": "preferred",
+        "V07": "optional",
+        "V08": "optional",
+        "V09": "optional",
+        "V10": "optional",
+        "V11": "optional",
+        "V12": "optional",
+        "V13": "optional",
+        "V14": "optional",
+        "V15": "optional"
+      },
+      "food_budget": 5000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "varanasi/comfort": {
+      "city": "varanasi",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "L01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "V01": "must",
+        "V02": "must",
+        "V03": "preferred",
+        "V04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": true,
+        "enforce_rest": true,
+        "enforce_workload": true,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "varanasi/mixed": {
+      "city": "varanasi",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "L01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "V01": "must",
+        "F01": "preferred",
+        "V03": "optional",
+        "E01": "must"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "varanasi/walking": {
+      "city": "varanasi",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "L01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "walking",
+      "pace": "balanced",
+      "selected": {
+        "V01": "must",
+        "V02": "must",
+        "V03": "preferred",
+        "V04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "jaipur/small": {
+      "city": "jaipur",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "JL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "JV01": "must",
+        "JV02": "must",
+        "JV03": "preferred",
+        "JV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "jaipur/overbooked": {
+      "city": "jaipur",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 540,
+        "end": 1020
+      },
+      "hotel_id": "JL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "JV01": "must",
+        "JV02": "must",
+        "JV03": "preferred",
+        "JV04": "preferred",
+        "JV05": "preferred",
+        "JV06": "preferred",
+        "JV07": "optional",
+        "JV08": "optional",
+        "JV09": "optional",
+        "JV10": "optional",
+        "JV11": "optional",
+        "JV12": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "jaipur/three_days": {
+      "city": "jaipur",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-11",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "JL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "JV01": "must",
+        "JV02": "must",
+        "JV03": "preferred",
+        "JV04": "preferred",
+        "JV05": "preferred",
+        "JV06": "preferred",
+        "JV07": "optional",
+        "JV08": "optional",
+        "JV09": "optional",
+        "JV10": "optional",
+        "JV11": "optional",
+        "JV12": "optional"
+      },
+      "food_budget": 5000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "jaipur/comfort": {
+      "city": "jaipur",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "JL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "JV01": "must",
+        "JV02": "must",
+        "JV03": "preferred",
+        "JV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": true,
+        "enforce_rest": true,
+        "enforce_workload": true,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "jaipur/mixed": {
+      "city": "jaipur",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "JL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "JV01": "must",
+        "JF01": "preferred",
+        "JV03": "optional",
+        "JE01": "must"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "jaipur/walking": {
+      "city": "jaipur",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "JL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "walking",
+      "pace": "balanced",
+      "selected": {
+        "JV01": "must",
+        "JV02": "must",
+        "JV03": "preferred",
+        "JV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "agra/small": {
+      "city": "agra",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "AL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "AV01": "must",
+        "AV02": "must",
+        "AV03": "preferred",
+        "AV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "agra/overbooked": {
+      "city": "agra",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 540,
+        "end": 1020
+      },
+      "hotel_id": "AL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "AV01": "must",
+        "AV02": "must",
+        "AV03": "preferred",
+        "AV04": "preferred",
+        "AV05": "preferred",
+        "AV06": "preferred",
+        "AV07": "optional",
+        "AV08": "optional",
+        "AV09": "optional",
+        "AV10": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "agra/three_days": {
+      "city": "agra",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-11",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "AL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "AV01": "must",
+        "AV02": "must",
+        "AV03": "preferred",
+        "AV04": "preferred",
+        "AV05": "preferred",
+        "AV06": "preferred",
+        "AV07": "optional",
+        "AV08": "optional",
+        "AV09": "optional",
+        "AV10": "optional"
+      },
+      "food_budget": 5000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "agra/comfort": {
+      "city": "agra",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "AL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "AV01": "must",
+        "AV02": "must",
+        "AV03": "preferred",
+        "AV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": true,
+        "enforce_rest": true,
+        "enforce_workload": true,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "agra/mixed": {
+      "city": "agra",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "AL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "AV01": "must",
+        "AF01": "preferred",
+        "AV03": "optional",
+        "AV02": "must"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "agra/walking": {
+      "city": "agra",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "AL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "walking",
+      "pace": "balanced",
+      "selected": {
+        "AV01": "must",
+        "AV02": "must",
+        "AV03": "preferred",
+        "AV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "ayodhya/small": {
+      "city": "ayodhya",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "YL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "YV01": "must",
+        "YV02": "must",
+        "YV03": "preferred",
+        "YV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "ayodhya/overbooked": {
+      "city": "ayodhya",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 540,
+        "end": 1020
+      },
+      "hotel_id": "YL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "YV01": "must",
+        "YV02": "must",
+        "YV03": "preferred",
+        "YV04": "preferred",
+        "YV05": "preferred",
+        "YV06": "preferred",
+        "YV07": "optional",
+        "YV08": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "ayodhya/three_days": {
+      "city": "ayodhya",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-11",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "YL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "YV01": "must",
+        "YV02": "must",
+        "YV03": "preferred",
+        "YV04": "preferred",
+        "YV05": "preferred",
+        "YV06": "preferred",
+        "YV07": "optional",
+        "YV08": "optional"
+      },
+      "food_budget": 5000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "ayodhya/comfort": {
+      "city": "ayodhya",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "YL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "YV01": "must",
+        "YV02": "must",
+        "YV03": "preferred",
+        "YV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": true,
+        "enforce_rest": true,
+        "enforce_workload": true,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "ayodhya/mixed": {
+      "city": "ayodhya",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "YL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "road",
+      "pace": "balanced",
+      "selected": {
+        "YV01": "must",
+        "YF01": "preferred",
+        "YV03": "optional",
+        "YE01": "must"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    },
+    "ayodhya/walking": {
+      "city": "ayodhya",
+      "arrival_date": "2026-12-09",
+      "departure_date": "2026-12-09",
+      "arrival_minute": 360,
+      "departure_minute": 1260,
+      "daily": {
+        "start": 360,
+        "end": 1260
+      },
+      "hotel_id": "YL01",
+      "arrival_location": null,
+      "departure_location": null,
+      "mode": "walking",
+      "pace": "balanced",
+      "selected": {
+        "YV01": "must",
+        "YV02": "must",
+        "YV03": "preferred",
+        "YV04": "optional"
+      },
+      "food_budget": 2000.0,
+      "diet": "vegetarian",
+      "allergies": [],
+      "allow_shortening": false,
+      "comfort": {
+        "enabled": false,
+        "enforce_rest": false,
+        "enforce_workload": false,
+        "max_active_minutes": null,
+        "max_continuous_minutes": null,
+        "rest_minutes": null,
+        "meals": null
+      }
+    }
+  }
+}

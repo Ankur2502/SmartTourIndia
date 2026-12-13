@@ -1,0 +1,43 @@
+[
+  {
+    "location_id": "L16",
+    "food_ids": [
+      "F01",
+      "F02"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "L17",
+    "food_ids": [
+      "F03"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "L18",
+    "food_ids": [
+      "F04"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "L19",
+    "food_ids": [
+      "F04",
+      "F05",
+      "F06"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "L20",
+    "food_ids": [
+      "F01",
+      "F02",
+      "F05",
+      "F07"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  }
+]

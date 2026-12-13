@@ -1,0 +1,26 @@
+[
+  {
+    "location_id": "JL13",
+    "food_ids": [
+      "JF01",
+      "JF02",
+      "JF03",
+      "JF04",
+      "JF05",
+      "JF06"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  },
+  {
+    "location_id": "JL14",
+    "food_ids": [
+      "JF01",
+      "JF02",
+      "JF03",
+      "JF04",
+      "JF05",
+      "JF06"
+    ],
+    "verification_status": "estimated_area_not_verified_shop"
+  }
+]

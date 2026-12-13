@@ -1,0 +1,134 @@
+[
+  {
+    "id": "YF01",
+    "name": "Puri sabzi",
+    "kind": "food",
+    "location_ids": [
+      "YL09",
+      "YL10"
+    ],
+    "min_duration": 30,
+    "recommended_duration": 30,
+    "max_duration": 30,
+    "preferred_windows": [
+      {
+        "start": 420,
+        "end": 660
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 80,
+    "meal_category": "breakfast",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat"
+    ]
+  },
+  {
+    "id": "YF02",
+    "name": "Vegetarian thali",
+    "kind": "food",
+    "location_ids": [
+      "YL09",
+      "YL10"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 720,
+        "end": 900
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 200,
+    "meal_category": "lunch",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat",
+      "contains_dairy"
+    ]
+  },
+  {
+    "id": "YF03",
+    "name": "Rabri",
+    "kind": "food",
+    "location_ids": [
+      "YL09",
+      "YL10"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 100,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_dairy"
+    ]
+  },
+  {
+    "id": "YF04",
+    "name": "Samosa",
+    "kind": "food",
+    "location_ids": [
+      "YL09",
+      "YL10"
+    ],
+    "min_duration": 20,
+    "recommended_duration": 20,
+    "max_duration": 20,
+    "preferred_windows": [
+      {
+        "start": 900,
+        "end": 1200
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 40,
+    "meal_category": "snack",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat"
+    ]
+  },
+  {
+    "id": "YF05",
+    "name": "Vegetarian dinner thali",
+    "kind": "food",
+    "location_ids": [
+      "YL09",
+      "YL10"
+    ],
+    "min_duration": 45,
+    "recommended_duration": 45,
+    "max_duration": 45,
+    "preferred_windows": [
+      {
+        "start": 1080,
+        "end": 1320
+      }
+    ],
+    "environment": "unknown",
+    "data_status": "estimated",
+    "estimated_cost_inr": 250,
+    "meal_category": "dinner",
+    "dietary_tags": [
+      "vegetarian",
+      "contains_wheat",
+      "contains_dairy"
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+:root{font-family:system-ui,sans-serif;color:#172f2b;background:#f7f5ef;line-height:1.6}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}a{color:inherit}.brand{font-size:1.4rem;font-weight:800;text-decoration:none}.brand span{color:#a34b16}.hero{background:#173f38;color:#fff;border-radius:24px;padding:clamp(28px,7vw,80px);background-image:radial-gradient(ellipse at top right,#43735b,transparent 65%)}.eyebrow,small{letter-spacing:.12em;font-weight:700;font-size:.75rem}h1{font-size:clamp(2rem,6vw,4.5rem);line-height:1.08;margin:16px 0}h2{font-size:2rem;margin-bottom:8px}.hero p{max-width:520px}.primary,button{display:inline-block;background:#f5c078;color:#172f2b;padding:12px 20px;border:0;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}article{background:white;border:1px solid #deded5;border-radius:16px;padding:24px}label{display:block}select{width:100%;padding:12px;font:inherit;border:1px solid #9ca9a2;border-radius:8px;background:white;color:inherit}.muted,footer{color:#52645d}#status[data-error="true"]{color:#a12b20}:focus-visible{outline:3px solid #a34b16;outline-offset:4px}[hidden]{display:none!important}
+#trip-form{margin-top:24px;background:white;border:1px solid #deded5;border-radius:16px;padding:24px}fieldset{border:0;padding:0;margin:0;min-width:0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}.fields input{width:100%;padding:12px;font:inherit;border:1px solid #9ca9a2;border-radius:8px;color:inherit;background:white}.fields label{font-weight:600}button:disabled{opacity:.5;cursor:not-allowed}#trip-status[data-error="true"]{color:#a12b20}#trip-summary p{margin:6px 0}
+#experiences{margin-top:32px}#experience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:16px}.experience-card{padding:0;overflow:hidden}.experience-visual{display:grid;place-items:center;min-height:100px;background:#e0eae1;font-size:2.5rem}.experience-visual.event{background:#f8e4c5}.experience-visual.food{background:#f2ded1}.experience-body{padding:18px}.experience-body h3{margin:6px 0}.experience-body p{margin:8px 0}.experience-body small{color:#52645d}
+
+.preferences{background:white;border:1px solid #deded5;border-radius:16px;padding:24px;margin-top:24px}.preferences label{margin-bottom:10px}.preferences button{margin:12px 12px 12px 0}.experience-body label{font-weight:600;margin-top:12px}
+
+#itinerary-panel{margin-top:32px;padding:24px;background:white;border:1px solid #deded5;border-radius:16px}#itinerary-panel button{margin:12px 0}.timeline-day{margin:16px 0}.timeline-entry{border-left:3px solid #43735b;padding:8px 16px;margin:12px 0}.timeline-entry p{margin:4px 0}
+
+#route-panel[hidden]{display:none} #route-map{height:clamp(300px,55vh,560px);width:100%;border-radius:12px;background:#e7ece8;z-index:0} .route-pin{background:#356b59;color:white;border:2px solid white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;text-align:center;box-shadow:0 1px 5px #555;overflow-wrap:anywhere}.route-pin.meal,.route-pin.food{background:#a34b16}.route-pin.event{background:#79529b}.route-pin.rest,.route-pin.endpoint{background:#455568}.route-pin.mixed{background:#334155}
+
+.enrichment-card img { max-width: 180px; max-height: 130px; object-fit: cover; border-radius: 8px; }
+.enrichment-card button { margin-left: 1rem; }
+
+/* Phase 12.9: responsive navigation and readable planner surfaces. */
+.skip-link{position:absolute;left:12px;top:8px;transform:translateY(-200%);background:white;padding:12px;z-index:1000}
+.skip-link:focus{transform:none}
+.section-nav{max-width:1072px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;border-bottom:1px solid #deded5}
+.section-nav a{padding:8px 12px;text-decoration:none;font-weight:650;border-radius:8px;min-height:44px}
+.section-nav a:hover{background:#e0eae1}
+section[id],form[id]{scroll-margin-top:16px}
+.fields>*{min-width:0}.fields input,.fields select{min-width:0;max-width:100%}
+button,.primary{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#itinerary-result,#enrichment-results,#selection-summary{overflow-wrap:anywhere;min-width:0}
+#enrichment-panel,#route-panel{margin-top:24px;padding:24px;background:white;border:1px solid #deded5;border-radius:16px}
+.timeline-entry{background:#f7f9f6;border-radius:0 10px 10px 0}
+.timeline-entry article{min-width:0}.enrichment-card img{max-width:100%;height:auto}
+#selection-summary{padding-inline-start:24px}
+input[type=checkbox]{accent-color:#356b59;width:18px;height:18px;vertical-align:middle;margin-right:6px}
+@media (max-width:600px){
+ header,main,footer{padding:14px}header{gap:8px}.brand{font-size:1.25rem}
+ .section-nav{margin:0 14px 8px;padding:4px 0;gap:4px}.section-nav a{flex:1 1 42%;text-align:center;background:#e9eee8}
+ .hero{padding:24px;border-radius:16px}h2{font-size:1.55rem}
+ .steps,.fields,#experience-grid{grid-template-columns:minmax(0,1fr)}
+ article,#trip-form,.preferences,#itinerary-panel,#enrichment-panel,#route-panel{padding:14px}
+ .experience-card{padding:0}.timeline-entry{padding:8px 10px}
+ #trip-form button,.preferences button,#itinerary-panel button,#enrichment-panel button{width:100%;margin:8px 0}
+ .enrichment-card button{margin-left:0}#route-map{height:340px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}

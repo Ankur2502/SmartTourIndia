@@ -1,0 +1,110 @@
+[
+  {
+    "id": "DL01",
+    "name": "Red Fort",
+    "latitude": 28.6562,
+    "longitude": 77.241
+  },
+  {
+    "id": "DL02",
+    "name": "Qutub Minar",
+    "latitude": 28.5244,
+    "longitude": 77.1855
+  },
+  {
+    "id": "DL03",
+    "name": "Humayun’s Tomb",
+    "latitude": 28.5933,
+    "longitude": 77.2507
+  },
+  {
+    "id": "DL04",
+    "name": "India Gate",
+    "latitude": 28.6129,
+    "longitude": 77.2295
+  },
+  {
+    "id": "DL05",
+    "name": "Lotus Temple",
+    "latitude": 28.5535,
+    "longitude": 77.2588
+  },
+  {
+    "id": "DL06",
+    "name": "Lodhi Garden",
+    "latitude": 28.5931,
+    "longitude": 77.2197
+  },
+  {
+    "id": "DL07",
+    "name": "Jama Masjid",
+    "latitude": 28.6507,
+    "longitude": 77.2334
+  },
+  {
+    "id": "DL08",
+    "name": "Chandni Chowk market",
+    "latitude": 28.656,
+    "longitude": 77.23
+  },
+  {
+    "id": "DL09",
+    "name": "National Rail Museum",
+    "latitude": 28.5856,
+    "longitude": 77.1815
+  },
+  {
+    "id": "DL10",
+    "name": "Safdarjung Tomb",
+    "latitude": 28.5893,
+    "longitude": 77.2105
+  },
+  {
+    "id": "DL11",
+    "name": "Agrasen ki Baoli",
+    "latitude": 28.626,
+    "longitude": 77.224
+  },
+  {
+    "id": "DL12",
+    "name": "Purana Qila",
+    "latitude": 28.6096,
+    "longitude": 77.2437
+  },
+  {
+    "id": "DL13",
+    "name": "Akshardham",
+    "latitude": 28.6127,
+    "longitude": 77.2773
+  },
+  {
+    "id": "DL14",
+    "name": "Dilli Haat INA",
+    "latitude": 28.5732,
+    "longitude": 77.2077
+  },
+  {
+    "id": "DL15",
+    "name": "Gurudwara Bangla Sahib",
+    "latitude": 28.6264,
+    "longitude": 77.2091
+  },
+  {
+    "id": "DL16",
+    "name": "Old Delhi food candidate area",
+    "latitude": 28.6555,
+    "longitude": 77.2315
+  },
+  {
+    "id": "DL17",
+    "name": "Connaught Place food candidate area",
+    "latitude": 28.6315,
+    "longitude": 77.2167
+  },
+  {
+    "id": "DL18",
+    "name": "Akshardham show candidate area",
+    "latitude": 28.6127,
+    "longitude": 77.2773
+  }
+]

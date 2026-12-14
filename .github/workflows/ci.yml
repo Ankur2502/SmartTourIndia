@@ -63,6 +63,8 @@ jobs:
           python -m json.tool /tmp/cities.json
       - name: Memory-constrained itinerary probe
         run: python -u scripts/cloud_memory_probe.py
+      - name: Advanced memory stress probe
+        run: python -u scripts/cloud_memory_stress.py
       - name: Container logs and cleanup
         if: always()
         run: |

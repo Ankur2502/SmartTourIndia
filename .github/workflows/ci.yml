@@ -32,7 +32,7 @@ jobs:
       - name: Build Docker image
         run: docker build -t smarttourindia:ci .
       - name: Start container
-        run: docker run -d --name smarttourindia-ci -e PORT=10000 -p 127.0.0.1:8000:10000 smarttourindia:ci
+        run: docker run -d --name smarttourindia-ci --memory=512m --memory-swap=512m --cpus=0.5 -e PORT=10000 -p 127.0.0.1:8000:10000 smarttourindia:ci
       - name: Wait for container readiness
         run: |
           set -euo pipefail
@@ -61,6 +61,8 @@ jobs:
           grep -qi SmartTourIndia /tmp/smarttour.html
           curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/api/v1/cities -o /tmp/cities.json
           python -m json.tool /tmp/cities.json
+      - name: Memory-constrained itinerary probe
+        run: python -u scripts/cloud_memory_probe.py
       - name: Container logs and cleanup
         if: always()
         run: |

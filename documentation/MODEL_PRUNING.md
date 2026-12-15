@@ -1,0 +1,3 @@
+# Temporal arc pruning
+
+An arc from i to j is impossible when every allowed directed travel time exceeds latest_start(j) - earliest_start(i) - duration(i). Apply the analogous bounds at the daily origin and destination. Flexible meal/rest locations retain all candidates; only impossible travel tuples are removed. No triangle inequality is assumed. The original constraints and validation remain in place. This is exact pruning, not a guarantee of lower peak RAM or faster search. Both memory probes now print HTTP error bodies and still fail on HTTP errors. Run the existing constrained CI to measure effects. No change to the isolation threshold or solver time limits.

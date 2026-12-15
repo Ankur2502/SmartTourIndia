@@ -11,6 +11,13 @@ from core.meal_planning import requirements, meal_id
 from core.rest_planning import rest_ids, is_break
 
 
+def arc_possible(minutes, origins, destinations, limit):
+    """Necessary temporal condition; never assumes triangle inequality."""
+    return limit >= 0 and any(type(t) is int and 0 <= t <= limit
+        for a in origins for b in destinations
+        for t in [minutes.get(a, {}).get(b)])
+
+
 def solver_workers():
     """Keep the local benchmark default; allow constrained hosting overrides."""
     try:
@@ -71,16 +78,16 @@ def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False,
     location_index={loc:i for i,loc in enumerate(location_ids)}
     def flexible_location(label, candidates):
         return m.new_int_var_from_domain(cp_model.Domain.from_values([location_index[x] for x in candidates]),label)
-    def arc_travel(a,b,e,label):
+    def arc_travel(a,b,e,label,limit):
         # Fixed arcs retain the original compact formulation. Flexible arcs
         # use a conditional table, including only reachable location pairs.
         if isinstance(a,str) and isinstance(b,str):
             t=travel(a,b)
-            if t is None: m.add(e==0); return 0,0
+            if t is None or t>limit: m.add(e==0); return 0,0
             return t,t*e
         av=[a] if isinstance(a,str) else candidates
         bv=[b] if isinstance(b,str) else candidates
-        pairs=[(x,y,travel(x,y)) for x in av for y in bv if travel(x,y) is not None]
+        pairs=[(x,y,travel(x,y)) for x in av for y in bv if travel(x,y) is not None and travel(x,y)<=limit]
         if not pairs: m.add(e==0); return 0,0
         t=m.new_int_var(0,max(v for x,y,v in pairs),label)
         variables=([a] if not isinstance(a,str) else [])+([b] if not isinstance(b,str) else [])+[t]
@@ -97,7 +104,7 @@ def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False,
         travel_offset=len(travel_terms)
         lo,hi=trip.window(day); origin,dest=trip.endpoints(day)
         if origin not in locations or dest not in locations: return failure('INVALID_INPUT')
-        local=[]; arcs=[]; meal_options={name:[] for name in requirements(trip,day)}
+        start_bounds={}; local=[]; arcs=[]; meal_options={name:[] for name in requirements(trip,day)}
         for aid in sorted(trip.selected):
             a=activities[aid]; duration=a.recommended_duration
             if a.kind=='food' and (aid not in food or trip.allergies or (trip.diet!='any' and trip.diet not in a.dietary_tags)): continue
@@ -105,6 +112,7 @@ def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False,
                 ranges=feasible_starts(a,loc,day,hours,events,(lo,hi),duration) if lo<hi else []
                 if not ranges: continue
                 k=len(local)+1; p=m.new_bool_var(f'p_{day}_{k}'); s=m.new_int_var_from_domain(cp_model.Domain.from_intervals(ranges),f's_{day}_{k}')
+                start_bounds[k]=(min(x[0] for x in ranges),max(x[1] for x in ranges))
                 n=(aid,loc,p,s,duration); local.append(n); nodes.append((day,n)); choices[aid].append(p)
                 if experience:
                     values = [(start, round(100 * preference_score(a, start, duration)))
@@ -139,6 +147,7 @@ def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False,
             if trip.hotel_id not in locations: return failure('INVALID_INPUT')
             k=len(local)+1; p=m.new_bool_var(f'generic_{day}_{name}')
             s=m.new_int_var(max(lo,policy.window.start),min(hi,policy.window.end)-dur,f'meal_start_{day}_{name}')
+            start_bounds[k]=(max(lo,policy.window.start),min(hi,policy.window.end)-dur)
             n=(aid,flexible_location(f"meal_loc_{day}_{name}",candidates),p,s,dur); local.append(n); nodes.append((day,n)); arcs.append((k,k,p.Not()))
             costs.append(round(policy.estimated_cost*100)*p)
             m.add(sum(meal_options[name])+p==1)
@@ -154,6 +163,7 @@ def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False,
             for aid in rest_ids(trip,day)[:rest_limit]:
                 k=len(local)+1; p=m.new_bool_var(f'rest_{day}_{k}')
                 s=m.new_int_var(lo,hi-comfort_policy.rest_minutes,f'rest_start_{day}_{k}')
+                start_bounds[k]=(lo,hi-comfort_policy.rest_minutes)
                 n=(aid,flexible_location(f"rest_loc_{day}_{k}",candidates),p,s,comfort_policy.rest_minutes)
                 local.append(n); nodes.append((day,n)); arcs.append((k,k,p.Not())); rest_terms.append(p)
                 if previous_rest is not None:
@@ -170,17 +180,26 @@ def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False,
         if direct is None or lo+direct>hi and origin!=dest: m.add(empty==0)
         else: travel_terms.append(direct*empty); bound+=direct
         if rest_enabled and direct is not None and direct>comfort_policy.max_continuous_minutes: m.add(empty==0)
+        def possible(a,b,limit):
+            return arc_possible(matrix["minutes"], [a] if isinstance(a,str) else candidates,
+                                [b] if isinstance(b,str) else candidates,limit)
         for i,(aid,loc,p,s,dur) in enumerate(local,1):
             reset=rest_enabled and is_break(aid,dur,comfort_policy,food)
-            e=m.new_bool_var(f'first_{day}_{i}'); t,term=arc_travel(origin,loc,e,f"first_travel_{day}_{i}"); arcs.append((0,i,e)); m.add(s>=lo+t).only_enforce_if(e); travel_terms.append(term); bound+=max_route
-            if rest_enabled:
-                m.add(active[i]==(0 if reset else t+dur)).only_enforce_if(e)
-                m.add(t<=comfort_policy.max_continuous_minutes).only_enforce_if(e)
-            e=m.new_bool_var(f'last_{day}_{i}'); t,term=arc_travel(loc,dest,e,f"last_travel_{day}_{i}"); arcs.append((i,0,e)); m.add(s+dur+t<=hi).only_enforce_if(e); travel_terms.append(term); bound+=max_route
-            if rest_enabled: m.add(active[i]+t<=comfort_policy.max_continuous_minutes).only_enforce_if(e)
+            first_limit=start_bounds[i][1]-lo
+            last_limit=hi-start_bounds[i][0]-dur
+            if possible(origin,loc,first_limit):
+                e=m.new_bool_var(f'first_{day}_{i}'); t,term=arc_travel(origin,loc,e,f"first_travel_{day}_{i}",first_limit); arcs.append((0,i,e)); m.add(s>=lo+t).only_enforce_if(e); travel_terms.append(term); bound+=max_route
+                if rest_enabled:
+                    m.add(active[i]==(0 if reset else t+dur)).only_enforce_if(e)
+                    m.add(t<=comfort_policy.max_continuous_minutes).only_enforce_if(e)
+            if possible(loc,dest,last_limit):
+                e=m.new_bool_var(f'last_{day}_{i}'); t,term=arc_travel(loc,dest,e,f"last_travel_{day}_{i}",last_limit); arcs.append((i,0,e)); m.add(s+dur+t<=hi).only_enforce_if(e); travel_terms.append(term); bound+=max_route
+                if rest_enabled: m.add(active[i]+t<=comfort_policy.max_continuous_minutes).only_enforce_if(e)
             for j,(bid,bloc,bp,bs,bd) in enumerate(local,1):
                 if i==j or aid==bid: continue
-                e=m.new_bool_var(f'arc_{day}_{i}_{j}'); t,term=arc_travel(loc,bloc,e,f"travel_{day}_{i}_{j}"); arcs.append((i,j,e)); m.add(bs>=s+dur+t).only_enforce_if(e); travel_terms.append(term); bound+=max_route
+                limit=start_bounds[j][1]-start_bounds[i][0]-dur
+                if not possible(loc,bloc,limit): continue
+                e=m.new_bool_var(f'arc_{day}_{i}_{j}'); t,term=arc_travel(loc,bloc,e,f"travel_{day}_{i}_{j}",limit); arcs.append((i,j,e)); m.add(bs>=s+dur+t).only_enforce_if(e); travel_terms.append(term); bound+=max_route
                 if rest_enabled:
                     m.add(active[i]+t<=comfort_policy.max_continuous_minutes).only_enforce_if(e)
                     m.add(active[j]==(0 if is_break(bid,bd,comfort_policy,food) else active[i]+t+bd)).only_enforce_if(e)

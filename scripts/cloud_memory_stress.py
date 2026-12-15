@@ -4,6 +4,7 @@ import subprocess
 import threading
 import time
 import urllib.request
+import urllib.error
 
 NAME = 'smarttourindia-ci'
 BASE = 'http://127.0.0.1:8000/api/v1'
@@ -85,4 +86,8 @@ def main():
         print('FINAL STATE',state(),flush=True)
 
 if __name__=='__main__':
-    main()
+    try:
+        main()
+    except urllib.error.HTTPError as exc:
+        print(f"HTTP {exc.code} response: {exc.read(8192).decode(errors='replace')}", flush=True)
+        raise

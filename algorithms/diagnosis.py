@@ -8,7 +8,7 @@ def diagnose(trip, result):
     missing = sorted(set(trip.selected) - covered)
     mandatory = [a for a in missing if trip.selected[a] == 'must']
     valid = (result.get('validation') or {}).get('valid') is True
-    if status in ('OPTIMAL', 'FEASIBLE'):
+    if status in ('OPTIMAL', 'FEASIBLE', 'HEURISTIC_FEASIBLE'):
         if not valid or mandatory:
             outcome = 'validation_failed'
         elif not missing:

@@ -26,7 +26,7 @@ def solver_workers():
         return 4
 
 
-def generate(trip, catalogue=None, matrices=None, time_limit=30, experience=False, context=False, forecast=None, objective_profile=None):
+def generate(trip, catalogue=None, matrices=None, time_limit=30, experience=False, context=False, forecast=None, objective_profile=None, hints=None):
     """Try a compact rest model first; never infer infeasibility from it."""
     from time import monotonic
     if time_limit <= 0: raise ValueError('Positive time limit required')
@@ -35,7 +35,7 @@ def generate(trip, catalogue=None, matrices=None, time_limit=30, experience=Fals
     args = (trip, catalogue, matrices)
     if compact:
         result = _solve(*args, time_limit=time_limit * 0.65, experience=experience,
-                        context=context, forecast=forecast, rest_limit=3, objective_profile=objective_profile)
+                        context=context, forecast=forecast, rest_limit=3, objective_profile=objective_profile, hints=hints)
         if result['status'] in ('OPTIMAL', 'FEASIBLE'):
             result['status'] = 'FEASIBLE'  # optimality in restricted model is not global
             result['search_scope'] = 'compact_rest_model'
@@ -45,10 +45,10 @@ def generate(trip, catalogue=None, matrices=None, time_limit=30, experience=Fals
     remaining = time_limit - (monotonic() - started)
     if remaining <= 0:
         return dict(status='UNKNOWN', visits=[], omitted=dict.fromkeys(trip.selected,'UNKNOWN'), validation=None)
-    return _solve(*args, time_limit=remaining, experience=experience, context=context, forecast=forecast, objective_profile=objective_profile)
+    return _solve(*args, time_limit=remaining, experience=experience, context=context, forecast=forecast, objective_profile=objective_profile, hints=hints)
 
 
-def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False, context=False, forecast=None, rest_limit=None, objective_profile=None):
+def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False, context=False, forecast=None, rest_limit=None, objective_profile=None, hints=None):
     from ortools.sat.python import cp_model
     from services.weather import Forecast, assess
     forecast = forecast if forecast is not None else Forecast({}, "offline_requested")
@@ -230,6 +230,16 @@ def _solve(trip, catalogue=None, matrices=None, time_limit=30, experience=False,
         m.maximize((len(rest_terms)+1)*big*coverage+secondary_objective)
     else:
         m.maximize((len(rest_terms)+1)*((bound+1)*(experience_bound+1)*coverage+(bound+1)*sum(experience_terms)-sum(travel_terms))-sum(rest_terms))
+    # Partial hints only: never constrain the model to the heuristic schedule.
+    if hints:
+        for day,(aid,loc,p,start,duration) in nodes:
+            match = next((v for v in hints if v.day == day and v.activity_id == aid
+                          and (not isinstance(loc,str) or loc == v.location_id)
+                          and v.end-v.start == duration), None)
+            if match is not None:
+                m.add_hint(p, 1)
+                m.add_hint(start, match.start)
+                # Flexible locations are deliberately left unhinted.
     solver=cp_model.CpSolver(); solver.parameters.max_time_in_seconds=time_limit; solver.parameters.num_search_workers=solver_workers()
     if objective_profile == 'coverage_first':
         from time import monotonic

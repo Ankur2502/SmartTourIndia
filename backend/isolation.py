@@ -30,10 +30,11 @@ def unavailable(detail):
         'error':{'code':'service_unavailable','status':503}})
 
 
-def execute(path, query, body):
+def _execute(path, query, body, mode="solver", hints=None, deadline=None):
     payload = json.dumps({'path':path,'query':query,'body':base64.b64encode(body).decode()}).encode()
-    env = dict(os.environ, SMARTTOUR_PRODUCTION='0', SMARTTOUR_SOLVER_WORKERS='1')
-    deadline = time.monotonic() + TIMEOUT
+    env = dict(os.environ, SMARTTOUR_PRODUCTION='0', SMARTTOUR_SOLVER_WORKERS='1', SMARTTOUR_HYBRID_MODE=mode,
+               SMARTTOUR_HINTS=json.dumps(hints or []))
+    deadline = time.monotonic() + TIMEOUT if deadline is None else deadline
     peak = 0
     if (memory_current() or 0) >= LIMIT:
         return unavailable('Planner memory budget is currently unavailable.')
@@ -66,3 +67,37 @@ def execute(path, query, body):
     except (OSError, ValueError, KeyError, TypeError):
         logger.exception('Isolated planner failed')
         return unavailable('Optimization worker could not return a response.')
+
+
+def _candidate(response):
+    if response.status_code != 200:
+        return None
+    try:
+        data = json.loads(response.body)
+        if (data['status'] in ('complete', 'partial') and data['validation']['valid'] is True
+                and data['diagnosis']['validated'] is True and not data['diagnosis']['missing_mandatory']):
+            return data
+    except (ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
+def execute(path, query, body):
+    if path != '/api/v1/itineraries/generate':
+        return _execute(path, query, body)
+    deadline = time.monotonic() + TIMEOUT
+    fallback = _execute(path, query, body, mode='greedy', deadline=min(deadline, time.monotonic()+25))
+    candidate = _candidate(fallback)
+    if fallback.status_code == 422:
+        return fallback
+    optimized = _execute(path, query, body, hints=candidate['itinerary'] if candidate else None, deadline=deadline)
+    if candidate is None:
+        return optimized
+    result = _candidate(optimized)
+    if result is not None and result['metrics']['weighted_coverage'] >= candidate['metrics']['weighted_coverage']:
+        return optimized
+    if optimized.status_code not in (200, 503):
+        return optimized
+    candidate['metrics']['optimization_method'] = 'greedy_fallback'
+    candidate['warnings'].append('Validated heuristic itinerary returned; CP-SAT did not produce a usable solution with equal or higher weighted coverage.')
+    return JSONResponse(candidate)

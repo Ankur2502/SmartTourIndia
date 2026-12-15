@@ -1,0 +1,68 @@
+"""Bounded one-shot planning processes for the production API."""
+import base64
+import json
+import logging
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from starlette.responses import Response, JSONResponse
+
+logger = logging.getLogger('uvicorn.error')
+PATHS = frozenset('/api/v1/itineraries/' + p for p in (
+    'generate', 'alternatives', 'alternatives/from-incumbent', 'enrichment/apply'))
+LIMIT = 400 * 1024 * 1024
+TIMEOUT = 170
+
+
+def memory_current():
+    for path in ('/sys/fs/cgroup/memory.current', '/sys/fs/cgroup/memory/memory.usage_in_bytes'):
+        try:
+            return int(Path(path).read_text().strip())
+        except (OSError, ValueError):
+            pass
+    return None
+
+
+def unavailable(detail):
+    return JSONResponse(status_code=503, content={'detail':detail,
+        'error':{'code':'service_unavailable','status':503}})
+
+
+def execute(path, query, body):
+    payload = json.dumps({'path':path,'query':query,'body':base64.b64encode(body).decode()}).encode()
+    env = dict(os.environ, SMARTTOUR_PRODUCTION='0', SMARTTOUR_SOLVER_WORKERS='1')
+    deadline = time.monotonic() + TIMEOUT
+    peak = 0
+    if (memory_current() or 0) >= LIMIT:
+        return unavailable('Planner memory budget is currently unavailable.')
+    try:
+        with subprocess.Popen([sys.executable,'-m','backend.isolated_worker'],
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env) as proc:
+            try:
+                pending = payload
+                while True:
+                    current = memory_current()
+                    peak = max(peak, current or 0)
+                    if current is not None and current >= LIMIT:
+                        return unavailable('Planning exceeded the cloud memory safety budget. Try a smaller selection or shorter trip.')
+                    if time.monotonic() >= deadline:
+                        return unavailable('Planning exceeded the cloud execution budget. Please try a smaller selection.')
+                    try:
+                        output, _ = proc.communicate(input=pending, timeout=0.1)
+                        break
+                    except subprocess.TimeoutExpired:
+                        pending = None
+                if proc.returncode != 0:
+                    return unavailable('Optimization worker stopped before returning a result.')
+                result = json.loads(output)
+                return Response(base64.b64decode(result['body']), status_code=result['status'], media_type='application/json')
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                proc.wait()
+                logger.info('Isolated planner finished; sampled container peak %.1f MiB', peak / 1048576)
+    except (OSError, ValueError, KeyError, TypeError):
+        logger.exception('Isolated planner failed')
+        return unavailable('Optimization worker could not return a response.')

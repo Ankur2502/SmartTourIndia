@@ -6,6 +6,8 @@ from time import monotonic
 logger = logging.getLogger("uvicorn.error")
 from threading import BoundedSemaphore
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
+from backend.isolation import PATHS, execute
 
 
 def install_production(app):
@@ -27,7 +29,10 @@ def install_production(app):
         started = monotonic()
         logger.info("Planning request started: %s", request.url.path)
         try:
-            response = await call_next(request)
+            if request.url.path in PATHS:
+                response = await run_in_threadpool(execute, request.url.path, request.url.query, await request.body())
+            else:
+                response = await call_next(request)
             logger.info("Planning request finished: %s HTTP %s %.2fs", request.url.path, response.status_code, monotonic() - started)
             return response
         except Exception:

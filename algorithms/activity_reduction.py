@@ -7,13 +7,13 @@ from core.data_loader import load_city
 from services.routing import build_matrices
 
 
-def reduce_activities(trip, *, max_attempts=20, max_alternatives=3, catalogue=None, matrices=None, original_result=None, **kwargs):
+def reduce_activities(trip, *, max_attempts=20, max_alternatives=3, catalogue=None, matrices=None, original_result=None, solver=None, **kwargs):
     if max_attempts < 1 or max_alternatives < 1:
         raise ValueError('Search limits must be positive')
     catalogue = catalogue if catalogue is not None else load_city(trip.city)
     matrices = matrices if matrices is not None else build_matrices(catalogue[0], trip.mode)
     def solve(t):
-        return generate(t, catalogue=catalogue, matrices=matrices, **kwargs)
+        return (solver or generate)(t, catalogue=catalogue, matrices=matrices, **kwargs)
     original = original_result if original_result is not None else solve(trip)
     diagnosis = diagnose(trip, original)
     output = dict(diagnosis=diagnosis, alternatives=[], attempts=0, search_exhausted=False, status=diagnosis['outcome'])

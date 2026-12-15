@@ -9,14 +9,14 @@ from core.validator import validate
 from services.routing import build_matrices
 
 
-def plan(trip, *, max_attempts=20, max_alternatives=3, catalogue=None, matrices=None, original_result=None, **kwargs):
+def plan(trip, *, max_attempts=20, max_alternatives=3, catalogue=None, matrices=None, original_result=None, solver=None, **kwargs):
     if max_attempts < 1 or max_alternatives < 1:
         raise ValueError('Search limits must be positive')
     catalogue = catalogue if catalogue is not None else load_city(trip.city)
     matrices = matrices if matrices is not None else build_matrices(catalogue[0], trip.mode)
     shared = dict(catalogue=catalogue, matrices=matrices)
-    result = original_result if original_result is not None else generate(trip, **shared, **kwargs)
-    if result['status'] in ('OPTIMAL','FEASIBLE'):
+    result = original_result if original_result is not None else (solver or generate)(trip, **shared, **kwargs)
+    if result['status'] in ('OPTIMAL','FEASIBLE','HEURISTIC_FEASIBLE'):
         result = dict(result, validation=validate(trip, result['visits'], **shared))
     diagnosis = diagnose(trip, result)
     out = dict(status=diagnosis['outcome'], diagnosis=diagnosis, result=result,
@@ -24,6 +24,8 @@ def plan(trip, *, max_attempts=20, max_alternatives=3, catalogue=None, matrices=
     if not diagnosis['alternatives_needed']:
         return out
     search = dict(max_attempts=max_attempts, max_alternatives=max_alternatives, **shared, **kwargs, original_result=result)
+    if solver is not None:
+        search['solver'] = solver
     candidates = []
     strategies = [('relaxation', relax_constraints)]
     if diagnosis['outcome'] == 'partial':

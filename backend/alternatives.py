@@ -7,6 +7,7 @@ from backend.trips import validate_trip
 from backend.discovery import catalogue
 from services.routing import build_matrices
 from algorithms.planner import plan
+from backend.alternative_budget import solver_options
 
 router = APIRouter(prefix='/api/v1', tags=['alternatives'])
 
@@ -20,7 +21,7 @@ def alternatives(trip: TripContext, time_limit: int = Query(5, ge=1, le=10),
     try:
         output = plan(trip, catalogue=data, matrices=matrix, context=True,
                       time_limit=time_limit, max_attempts=max_attempts,
-                      max_alternatives=max_alternatives)
+                      max_alternatives=max_alternatives, **solver_options())
     except ModuleNotFoundError as exc:
         if exc.name and exc.name.split('.')[0] == 'ortools':
             raise HTTPException(503, detail='Optimization engine unavailable: install OR-Tools') from exc
@@ -44,7 +45,7 @@ def alternatives_from_incumbent(request: IncumbentRequest, time_limit: int = Que
         raise HTTPException(422, detail='Original itinerary failed revalidation')
     result = dict(metrics(trip, request.visits, data, matrix), status='FEASIBLE', visits=request.visits, validation=report)
     return plan(trip, catalogue=data, matrices=matrix, context=True, time_limit=time_limit,
-                max_attempts=max_attempts, max_alternatives=3, original_result=result)
+                max_attempts=max_attempts, max_alternatives=3, original_result=result, **solver_options())
 
 class Approval(BaseModel):
     original_trip: TripContext

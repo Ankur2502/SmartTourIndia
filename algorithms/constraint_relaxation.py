@@ -27,13 +27,13 @@ def candidates(trip):
         yield 'food_budget', changed(food_budget=trip.food_budget+amount)
 
 
-def relax_constraints(trip, *, max_attempts=20, max_alternatives=3, catalogue=None, matrices=None, original_result=None, **kwargs):
+def relax_constraints(trip, *, max_attempts=20, max_alternatives=3, catalogue=None, matrices=None, original_result=None, solver=None, **kwargs):
     if max_attempts < 1 or max_alternatives < 1:
         raise ValueError('Search limits must be positive')
     catalogue = catalogue if catalogue is not None else load_city(trip.city)
     matrices = matrices if matrices is not None else build_matrices(catalogue[0],trip.mode)
     def solve(t):
-        return generate(t,catalogue=catalogue,matrices=matrices,**kwargs)
+        return (solver or generate)(t,catalogue=catalogue,matrices=matrices,**kwargs)
     diagnosis = diagnose(trip,original_result if original_result is not None else solve(trip))
     out = dict(diagnosis=diagnosis,status=diagnosis['outcome'],attempts=0,alternatives=[],search_exhausted=False)
     if not diagnosis['alternatives_needed']:

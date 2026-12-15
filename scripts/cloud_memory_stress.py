@@ -57,6 +57,9 @@ def main():
             started=time.monotonic()
             result=request('/itineraries/generate?time_limit=30&online_weather=false', trip)
             print(json.dumps({'case':name,'seconds':round(time.monotonic()-started,2),'status':result['status'],'diagnosis':result['diagnosis'],'validation':result['validation']}),flush=True)
+            assert result['status'] in ('complete','partial'), 'No usable itinerary'
+            if name != 'overbooked':
+                assert result['status'] == 'complete', 'Expected full coverage'
             if result['status'] in ('complete','partial'):
                 assert result['validation']['valid'], 'Invalid successful itinerary'
                 assert {'V01','V02'} <= {v['activity_id'] for v in result['itinerary']}, 'Mandatory visit missing'
@@ -72,7 +75,10 @@ def main():
         else:
             alt=request('/itineraries/alternatives?time_limit=5&max_attempts=3', crowded)
         print(json.dumps({'case':'alternatives','seconds':round(time.monotonic()-started,2),'status':alt['status'],'count':len(alt['alternatives']),'diagnosis':alt['diagnosis']}),flush=True)
+        assert alt['status'] == 'alternatives_found' and alt['alternatives'], 'No validated alternatives'
         for candidate in alt['alternatives']:
+            assert candidate['requires_approval']
+            print(json.dumps({'alternative_rank':candidate['rank'],'validation':candidate['validation'],'ranking_metrics':candidate['ranking_metrics']}),flush=True)
             assert candidate['validation']['valid']
             assert {'V01','V02'} <= {v['activity_id'] for v in candidate['result']['visits']}
         assert state()['Running'] and not state()['OOMKilled']

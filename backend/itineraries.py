@@ -36,6 +36,10 @@ def generate_itinerary(trip: TripContext, time_limit: int = Query(30, ge=1, le=6
             result = generate(trip, data, matrix)
             visits = result['visits']
             result['validation'] = validate(trip, visits, data, matrix)
+            if result['validation']['valid'] and len(trip.days()) >= 2:
+                from algorithms.adaptive_quality import improve
+                visits, report, quality = improve(trip, visits, data, matrix, forecast)
+                result.update(quality, visits=visits, validation=report)
             result['status'] = 'HEURISTIC_FEASIBLE' if result['validation']['valid'] else 'UNKNOWN'
             covered = {v.activity_id for v in visits} & set(trip.selected)
             travel, waiting = route_metrics(trip, visits, matrix)

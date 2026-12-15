@@ -82,6 +82,19 @@ def _candidate(response):
     return None
 
 
+def _prefer_bounded_search(body, candidate):
+    """Conservative production routing rule; only bypass solver for complete plans."""
+    if not candidate or candidate['status'] != 'complete':
+        return False
+    try:
+        from datetime import date
+        trip = json.loads(body)
+        days = (date.fromisoformat(trip['departure_date'])-date.fromisoformat(trip['arrival_date'])).days+1
+        return days >= 5 and len(trip['selected']) >= 12 and trip.get('comfort', {}).get('enabled', False)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def execute(path, query, body):
     if path != '/api/v1/itineraries/generate':
         return _execute(path, query, body)
@@ -90,6 +103,10 @@ def execute(path, query, body):
     candidate = _candidate(fallback)
     if fallback.status_code == 422:
         return fallback
+    if _prefer_bounded_search(body, candidate):
+        candidate['metrics']['optimization_method'] = 'adaptive_heuristic'
+        candidate['warnings'].append('Complete validated heuristic itinerary; global CP-SAT skipped for resource-intensive trip. Optimality not proven.')
+        return JSONResponse(candidate)
     optimized = _execute(path, query, body, hints=candidate['itinerary'] if candidate else None, deadline=deadline)
     if candidate is None:
         return optimized

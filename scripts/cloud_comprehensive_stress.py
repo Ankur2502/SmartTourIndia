@@ -140,14 +140,14 @@ def docker(*args):
     return subprocess.check_output(['docker', *args], text=True, timeout=15)
 
 
-def memory():
+def memory(expected_nano_cpus=500000000):
     info = json.loads(docker('inspect', NAME))[0]
     st = info['State']
     require(st['Running'] and not st['OOMKilled'] and info['RestartCount'] == 0,
             f'Container stopped, restarted or OOM killed: {st}')
     config = info['HostConfig']
     require(config['Memory'] == 512*MIB and config['MemorySwap'] == 512*MIB
-            and config['NanoCpus'] == 500000000, 'Docker resource limits not configured as required')
+            and config['NanoCpus'] == expected_nano_cpus, 'Docker resource limits not configured as required')
     # GitHub-hosted Linux uses cgroup v2. Missing counters are a test failure, not zero.
     raw = docker('exec', NAME, 'sh', '-ec',
                  'cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.swap.max /sys/fs/cgroup/memory.events')

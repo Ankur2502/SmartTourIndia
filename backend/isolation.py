@@ -14,6 +14,8 @@ PATHS = frozenset('/api/v1/itineraries/' + p for p in (
     'generate', 'alternatives', 'alternatives/from-incumbent', 'enrichment/apply'))
 LIMIT = 400 * 1024 * 1024
 TIMEOUT = 170
+GREEDY_TIMEOUT = 25
+LARGE_GREEDY_TIMEOUT = 60
 
 
 def memory_current():
@@ -36,7 +38,10 @@ def _execute(path, query, body, mode="solver", hints=None, deadline=None):
                SMARTTOUR_HINTS=json.dumps(hints or []))
     deadline = time.monotonic() + TIMEOUT if deadline is None else deadline
     peak = 0
+    started = time.monotonic()
+    outcome = 'worker_error'
     if (memory_current() or 0) >= LIMIT:
+        logger.warning('Isolated planner skipped; mode=%s reason=memory_admission', mode)
         return unavailable('Planner memory budget is currently unavailable.')
     try:
         with subprocess.Popen([sys.executable,'-m','backend.isolated_worker'],
@@ -47,8 +52,10 @@ def _execute(path, query, body, mode="solver", hints=None, deadline=None):
                     current = memory_current()
                     peak = max(peak, current or 0)
                     if current is not None and current >= LIMIT:
+                        outcome = 'memory_budget'
                         return unavailable('Planning exceeded the cloud memory safety budget. Try a smaller selection or shorter trip.')
                     if time.monotonic() >= deadline:
+                        outcome = 'deadline'
                         return unavailable('Planning exceeded the cloud execution budget. Please try a smaller selection.')
                     try:
                         output, _ = proc.communicate(input=pending, timeout=0.1)
@@ -56,14 +63,25 @@ def _execute(path, query, body, mode="solver", hints=None, deadline=None):
                     except subprocess.TimeoutExpired:
                         pending = None
                 if proc.returncode != 0:
+                    outcome = 'worker_exit'
                     return unavailable('Optimization worker stopped before returning a result.')
                 result = json.loads(output)
-                return Response(base64.b64decode(result['body']), status_code=result['status'], media_type='application/json')
+                raw = base64.b64decode(result['body'])
+                response = Response(raw, status_code=result['status'], media_type='application/json')
+                outcome = f'HTTP {response.status_code}'
+                try:
+                    detail = json.loads(raw)
+                    if isinstance(detail, dict) and isinstance(detail.get('status'), str):
+                        outcome += ' ' + detail['status']
+                except (ValueError, UnicodeError):
+                    pass
+                return response
             finally:
                 if proc.poll() is None:
                     proc.kill()
                 proc.wait()
-                logger.info('Isolated planner finished; sampled container peak %.1f MiB', peak / 1048576)
+                logger.info('Isolated planner finished; mode=%s outcome=%s elapsed=%.2fs; sampled container peak %.1f MiB',
+                            mode, outcome, time.monotonic()-started, peak / 1048576)
     except (OSError, ValueError, KeyError, TypeError):
         logger.exception('Isolated planner failed')
         return unavailable('Optimization worker could not return a response.')
@@ -82,17 +100,20 @@ def _candidate(response):
     return None
 
 
-def _prefer_bounded_search(body, candidate):
-    """Conservative production routing rule; only bypass solver for complete plans."""
-    if not candidate or candidate['status'] != 'complete':
-        return False
+def _resource_intensive(body):
+    """Same complexity threshold already used by adaptive production planning."""
     try:
         from datetime import date
         trip = json.loads(body)
         days = (date.fromisoformat(trip['departure_date'])-date.fromisoformat(trip['arrival_date'])).days+1
-        return days >= 5 and len(trip['selected']) >= 12 and trip.get('comfort', {}).get('enabled', False)
+        return 5 <= days <= 7 and isinstance(trip['selected'], dict) and len(trip['selected']) >= 12 and trip.get('comfort', {}).get('enabled') is True
     except (ValueError, KeyError, TypeError, AttributeError):
         return False
+
+
+def _prefer_bounded_search(body, candidate):
+    """Conservative production routing rule; only bypass solver for complete plans."""
+    return bool(candidate and candidate['status'] == 'complete' and _resource_intensive(body))
 
 
 def _alternative_payload(response):
@@ -170,9 +191,16 @@ def execute(path, query, body):
     if path != '/api/v1/itineraries/generate':
         return _execute(path, query, body)
     deadline = time.monotonic() + TIMEOUT
-    fallback = _execute(path, query, body, mode='greedy', deadline=min(deadline, time.monotonic()+25))
+    large = _resource_intensive(body)
+    greedy_seconds = LARGE_GREEDY_TIMEOUT if large else GREEDY_TIMEOUT
+    fallback = _execute(path, query, body, mode='greedy', deadline=min(deadline, time.monotonic()+greedy_seconds))
     candidate = _candidate(fallback)
     if fallback.status_code == 422:
+        return fallback
+    if large and fallback.status_code == 503:
+        # A cheap worker already exhausted a resource budget. Do not escalate
+        # an unvalidated large request into a more memory-intensive global model.
+        logger.warning('Large itinerary: heuristic unavailable; global solver not started')
         return fallback
     if _prefer_bounded_search(body, candidate):
         candidate['metrics']['optimization_method'] = 'adaptive_heuristic'

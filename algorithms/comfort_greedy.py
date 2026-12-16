@@ -14,7 +14,8 @@ def generate(trip, catalogue, matrix):
     def comfort_locations(day):
         return sorted(({trip.hotel_id,*trip.endpoints(day)} | {loc for aid in trip.selected if aid in activities for loc in activities[aid].location_ids}) & locations.keys())
     def report(v): return validate(trip,v,catalogue,matrix)
-    def errors(v): return {e['code'] for e in report(v)['errors']} - {'missing_must','missing_meal'}
+    def error_codes(r): return {e['code'] for e in r['errors']} - {'missing_must','missing_meal'}
+    def errors(v): return error_codes(report(v))
     def travel(a,b):
         v=matrix['minutes'].get(a,{}).get(b)
         return v if type(v) is int and v>=0 else None
@@ -43,7 +44,7 @@ def generate(trip, catalogue, matrix):
             for loc in comfort_locations(day):
               for key,v in candidates(base,day,aid,loc,p.rest_minutes,[(lo,hi-p.rest_minutes)]):
                 trial=base+[v]; rr=report(trial); count=sum(e['code']=='continuous_activity' for e in rr['errors'])
-                if count>=n or errors(trial)-{'continuous_activity'}: continue
+                if count>=n or error_codes(rr)-{'continuous_activity'}: continue
                 k=(count,key)
                 if best is None or k<best[0]: best=(k,trial)
             if best is None: break

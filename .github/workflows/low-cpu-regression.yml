@@ -1,0 +1,39 @@
+name: SmartTourIndia Low CPU Regression
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smarttourindia-low-cpu
+  cancel-in-progress: false
+jobs:
+  low-cpu-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install independent validator dependencies
+        run: python -m pip install 'pydantic>=2,<3' tzdata
+      - name: Build production Docker image
+        run: docker build -t smarttourindia:low-cpu .
+      - name: Start 0.1 CPU container
+        run: docker run -d --name smarttourindia-comprehensive --memory=512m --memory-swap=512m --cpus=0.1 -e PORT=10000 -p 127.0.0.1:8000:10000 smarttourindia:low-cpu
+      - name: Run seven-day regression twice
+        run: python -u -m scripts.cloud_low_cpu_regression
+      - name: Collect logs and cleanup
+        if: always()
+        run: |
+          mkdir -p low-cpu-results
+          docker inspect --format '{{json .State}}' smarttourindia-comprehensive > low-cpu-results/container-state.json || true
+          docker logs smarttourindia-comprehensive > low-cpu-results/container.log 2>&1 || true
+          docker rm -f smarttourindia-comprehensive || true
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smarttourindia-low-cpu-regression
+          path: low-cpu-results/
+          retention-days: 7

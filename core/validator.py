@@ -25,26 +25,34 @@ def validate(trip, visits, catalogue=None, matrices=None):
     rest_enabled=comfort_policy.enabled and comfort_policy.enforce_rest
     workload_enabled=comfort_policy.enabled and comfort_policy.enforce_workload
     daily_active={}
+    # These are trip/day constants, not visit-dependent. Reuse them within this
+    # validation only; never cache across requests or across changed trip policies.
+    windows={day:trip.window(day) for day in grouped}
+    endpoints={day:trip.endpoints(day) for day in grouped}
+    valid_rests={day:set(rest_ids(trip,day)) for day in grouped}
+    daily_meals={day:requirements(trip,day) for day in grouped}
+    generic_meals={day:{meal_id(day,n):(n,p) for n,p in meals.items()}
+                   for day,meals in daily_meals.items()}
     for v in visits:
         a=activities.get(v.activity_id)
         if v.activity_id in seen: error('duplicate',v.activity_id)
         seen.add(v.activity_id)
         if v.day not in grouped: error('outside_trip',v.activity_id); continue
-        if v.activity_id in rest_ids(trip,v.day):
-            lo,hi=trip.window(v.day)
+        if v.activity_id in valid_rests[v.day]:
+            lo,hi=windows[v.day]
             if v.location_id not in locations: error('rest_location',v.activity_id)
             if not (lo<=v.start and v.end<=hi and v.end-v.start==comfort_policy.rest_minutes): error('rest_timing',v.activity_id)
             grouped[v.day].append(v); continue
-        generic={meal_id(v.day,n):(n,p) for n,p in requirements(trip,v.day).items()}
+        generic=generic_meals[v.day]
         if v.activity_id in generic:
-            name,policy=generic[v.activity_id]; lo,hi=trip.window(v.day)
+            name,policy=generic[v.activity_id]; lo,hi=windows[v.day]
             if v.location_id not in locations: error('meal_location',v.activity_id)
             if not (max(lo,policy.window.start)<=v.start and v.end<=min(hi,policy.window.end) and v.end-v.start==policy.duration): error('meal_timing',v.activity_id)
             cost+=round(policy.estimated_cost*100)/100; grouped[v.day].append(v); continue
         if a is None or v.location_id not in locations: error('unknown_visit',v.activity_id); continue
         grouped[v.day].append(v)
         if a.id not in trip.selected: error('unselected',a.id)
-        duration=v.end-v.start; lo,hi=trip.window(v.day)
+        duration=v.end-v.start; lo,hi=windows[v.day]
         if duration<a.recommended_duration and not trip.allow_shortening: error('shortening',a.id)
         try:
             ranges=feasible_starts(a,v.location_id,v.day,hours,events,(lo,hi),duration)
@@ -55,10 +63,10 @@ def validate(trip, visits, catalogue=None, matrices=None):
             else: cost+=food[a.id][0]
             if trip.allergies or (trip.diet!='any' and trip.diet not in a.dietary_tags): error('dietary',a.id)
     for day, rows in grouped.items():
-        lo,hi=trip.window(day); origin,dest=trip.endpoints(day)
+        lo,hi=windows[day]; origin,dest=endpoints[day]
         if origin not in locations or dest not in locations: error('unknown_endpoint',day); continue
-        for name,policy in requirements(trip,day).items():
-            generic_count=sum(v.activity_id==meal_id(day,name) for v in rows)
+        for aid,(name,policy) in generic_meals[day].items():
+            generic_count=sum(v.activity_id==aid for v in rows)
             local_count=sum(qualifies(v.activity_id,v.start,v.end,name,policy,food) for v in rows)
             if not generic_count and not local_count: error('missing_meal',f'{day}:{name}')
             if generic_count and local_count: error('duplicate_meal',f'{day}:{name}')
@@ -68,11 +76,12 @@ def validate(trip, visits, catalogue=None, matrices=None):
             if v.start<end: error('overlap',v.activity_id)
             elif t is not None and v.start-end<t: error('travel',v.activity_id)
             if t is not None: workload+=t
-            if not is_break(v.activity_id,v.end-v.start,comfort_policy,food): workload+=v.end-v.start
+            breaking=is_break(v.activity_id,v.end-v.start,comfort_policy,food)
+            if not breaking: workload+=v.end-v.start
             if rest_enabled and t is not None:
                 active+=t
                 if active>comfort_policy.max_continuous_minutes: error('continuous_activity',v.activity_id)
-                if is_break(v.activity_id,v.end-v.start,comfort_policy,food): active=0
+                if breaking: active=0
                 else:
                     active+=v.end-v.start
                     if active>comfort_policy.max_continuous_minutes: error('continuous_activity',v.activity_id)

@@ -1,0 +1,42 @@
+name: SmartTourIndia Comprehensive Stress
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: comprehensive-stress-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  cloud-stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install independent validator dependencies
+        run: python -m pip install 'pydantic>=2,<3' tzdata
+      - name: Test stress fixtures and assertions
+        run: python -m unittest discover -s tests -p test_cloud_comprehensive_stress.py -v
+      - name: Build production Docker image
+        run: docker build -t smarttourindia:comprehensive .
+      - name: Start constrained production container
+        run: docker run -d --name smarttourindia-comprehensive --memory=512m --memory-swap=512m --cpus=0.5 -e PORT=10000 -p 127.0.0.1:8000:10000 smarttourindia:comprehensive
+      - name: Comprehensive HTTP stress suite
+        run: python -u -m scripts.cloud_comprehensive_stress
+      - name: Collect container logs and cleanup
+        if: always()
+        run: |
+          mkdir -p stress-results
+          docker inspect --format '{{json .State}}' smarttourindia-comprehensive > stress-results/container-state.json || true
+          docker logs smarttourindia-comprehensive > stress-results/container.log 2>&1 || true
+          docker exec smarttourindia-comprehensive sh -c 'for f in memory.current memory.peak memory.max memory.swap.max memory.events; do echo "$f"; cat "/sys/fs/cgroup/$f"; done' > stress-results/final-cgroup.txt 2>&1 || true
+          docker rm -f smarttourindia-comprehensive || true
+      - name: Upload stress evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smarttourindia-comprehensive-stress
+          path: stress-results/
+          retention-days: 7

@@ -264,7 +264,7 @@ def browser_cases(base, report, executable=None):
             response = page.goto(base+'/app/',wait_until='domcontentloaded',timeout=60000)
             require(response and response.ok,'Browser could not load application')
             expect(page.locator('#city')).to_be_enabled(timeout=60000)
-            expect(page.locator('#trip-fields')).to_be_enabled(timeout=60000)
+            expect(page.locator('#trip-fields')).to_have_js_property('disabled', False, timeout=60000)
             expect(page.locator('#status')).to_contain_text('Planning service connected',timeout=60000)
             require(set(page.locator('#city option').evaluate_all('(els)=>els.map(e=>e.value)')) == set(CITIES),
                     'Browser city dropdown differs from official registry')
@@ -273,7 +273,7 @@ def browser_cases(base, report, executable=None):
             started = time.monotonic()
             for city in ('jaipur','agra','ayodhya','varanasi'):
                 page.locator('#city').select_option(city)
-                expect(page.locator('#trip-fields')).to_be_enabled(timeout=45000)
+                expect(page.locator('#trip-fields')).to_have_js_property('disabled', False, timeout=45000)
                 cat = load_city(city)
                 sight = sorted(a.id for a in cat[1].values() if a.kind=='sightseeing')[0]
                 expect(page.get_by_label('Priority for '+cat[1][sight].name,exact=True)).to_be_visible()
